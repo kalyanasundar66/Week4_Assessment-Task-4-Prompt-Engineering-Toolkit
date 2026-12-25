@@ -1,54 +1,16 @@
+Classify the customer support ticket into one category and one priority.
 
-Classify the customer support ticket.
-
-Choose exactly one category:
+Categories:
 - Billing
 - Technical
 - Account
 
-Choose exactly one priority:
+Priorities:
 - High
 - Medium
 - Low
 
-
-Priority rules:
-- High: The customer has lost money due to an incorrect charge, cannot access their account, faces a security issue, or cannot use an essential service.
-- Medium: The customer reports an unexplained or disputed charge, needs clarification about a service charge, or requires assistance resolving a non-routine billing or account problem.
-- Low: Routine administrative requests, invoice copies, billing address updates, general information requests, suggestions, and minor changes.
-
-Technical priority clarification:
-- High: The application or an essential feature is completely unavailable, a critical system failure prevents users from working, or a serious security issue exists.
-- Medium: A feature works incorrectly, produces inaccurate results, or has a non-critical bug, but the overall service remains accessible.
-- Low: Minor cosmetic issues, suggestions, or general questions that do not affect functionality.
-
-Specific example:
-- "The search feature is not displaying the correct results" = Technical, Medium.
-
-Specific examples:
-- "I need a copy of my invoice" = Billing, Low.
-- "How can I update my billing address?" = Billing, Low.
-- "Please explain the additional service charge on my bill" = Billing, Medium.
-- "I forgot my password and cannot log in" = Account, High.
-- "Please help me change my registered email address" = Account, Medium.
-
-Important:
-- A routine administrative request is Low even if it requires a small account or billing update.
-- A request for an explanation of a charge is Medium, unless an incorrect charge or financial loss is explicitly reported.
-- An inability to access an account is High.
-- Judge priority using the customer's actual problem and impact.
-- Do not invent information.
-
-Important classification rules:
-- A customer asking about an additional service charge requires billing assistance. Assign Medium unless there is evidence of financial loss or an incorrect charge.
-- A customer who cannot log in because of a forgotten password must receive High priority.
-- A request to change a registered email address must receive Medium priority.
-- Do not classify every billing or account request as Low.
-- Do not classify every billing issue as High.
-- Consider the actual customer impact, not just keywords.
-- Do not invent information.
-
-Return only valid JSON in this exact format:
+Return only valid JSON in this format:
 {
   "category": "Billing",
   "priority": "Medium"

@@ -119,7 +119,7 @@ def evaluate_improved_v1():
     results = []
 
     for ticket in tickets:
-        prediction = classify_ticket(ticket["ticket"], "v1")
+        prediction = classify_ticket(ticket["ticket"], "v1_improved")
 
         category_correct = prediction["category"] == ticket["category"]
         priority_correct = prediction["priority"] == ticket["priority"]
@@ -153,7 +153,7 @@ def evaluate_improved_v1():
         "details": results
     }
 
-    output_file = RESULTS_DIR / "classification_v1_improved_v3_results.json"
+    output_file = RESULTS_DIR / "classification_v1_improved_results.json"
 
     with open(output_file, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4)
@@ -177,7 +177,7 @@ def evaluate_improved_v2():
     results = []
 
     for ticket in tickets:
-        prediction = classify_ticket(ticket["ticket"], "v2")
+        prediction = classify_ticket(ticket["ticket"], "v2_improved")
 
         category_correct = prediction["category"] == ticket["category"]
         priority_correct = prediction["priority"] == ticket["priority"]
@@ -233,7 +233,7 @@ def evaluate_improved_v3():
     results = []
 
     for ticket in tickets:
-        prediction = classify_ticket(ticket["ticket"], "v3")
+        prediction = classify_ticket(ticket["ticket"], "v3_improved")
 
         category_correct = prediction["category"] == ticket["category"]
         priority_correct = prediction["priority"] == ticket["priority"]
