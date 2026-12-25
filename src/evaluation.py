@@ -153,7 +153,7 @@ def evaluate_improved_v1():
         "details": results
     }
 
-    output_file = RESULTS_DIR / "classification_v1_improved_results.json"
+    output_file = RESULTS_DIR / "classification_v1_improved_v4_results.json"
 
     with open(output_file, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4)

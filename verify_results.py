@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 
 files = [
-    "classification_v1_improved_v3_results.json",
+    "classification_v1_improved_results.json",
     "classification_v2_improved_results.json",
     "classification_v3_improved_results.json"
 ]

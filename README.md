@@ -59,6 +59,9 @@ Prompt Engineering Toolkit/
 │   ├── classification_v2_results.json
 │   ├── classification_v3_results.json
 │   ├── classification_v1_improved_results.json
+│   ├── classification_v1_improved_v2_results.json
+│   ├── classification_v1_improved_v3_results.json
+│   ├── classification_v1_improved_v4_results.json
 │   ├── classification_v2_improved_results.json
 │   ├── classification_v3_improved_results.json
 │   ├── reasoning_results.json
@@ -103,13 +106,13 @@ Prompt Engineering Toolkit/
 
 Created a golden dataset containing 15 customer support tickets.
 
-Three classification categories:
+**Three classification categories:**
 
 - Billing
 - Technical
 - Account
 
-Three priority levels:
+**Three priority levels:**
 
 - High
 - Medium
@@ -117,13 +120,13 @@ Three priority levels:
 
 Compared three prompt engineering approaches on the same 15-ticket dataset.
 
-**Baseline and improved classification accuracy**
+**Baseline and final improved classification accuracy**
 
-| Prompt Version | Baseline Accuracy | Improved Accuracy |
+| Prompt Version | Baseline Accuracy | Final Improved Accuracy |
 |---|---:|---:|
-| V1 – Basic Prompt | 80.00% | 100.00% |
-| V2 – Structured Prompt | 73.33% | 100.00% |
-| V3 – Few-Shot Prompt | 86.67% | 100.00% |
+| V1 – Basic Prompt | 80.00% | **100.00%** |
+| V2 – Structured Prompt | 73.33% | **100.00%** |
+| V3 – Few-Shot Prompt | 86.67% | **100.00%** |
 
 **Prompt strategies**
 
@@ -139,9 +142,30 @@ Compared three prompt engineering approaches on the same 15-ticket dataset.
 - Expanded few-shot examples and decision guidance.
 - Re-evaluated the improved prompts against the golden dataset.
 
-The improved versions achieved 15/15 correct classifications on the evaluation dataset.
+**Final V1 prompt improvements**
 
-**Important limitation:** The improved prompts were refined after reviewing errors on the same golden dataset. This creates a risk of overfitting. The 100% accuracy should not be interpreted as guaranteed performance on unseen tickets.
+The revised V1 prompt was improved through targeted priority clarification:
+
+1. Billing priority clarification fixed the invoice-copy and billing-address classification errors.
+2. Technical priority clarification addressed application crashes and server failures that prevent customers from completing essential tasks.
+3. Account priority rules clarified password-access, registered-email changes, profile updates, and account deactivation.
+
+**Final V1 evaluation**
+
+| Metric | Result |
+|---|---:|
+| Total Tickets | 15 |
+| Correct Predictions | 15 |
+| Incorrect Predictions | 0 |
+| Final Accuracy | **100.00%** |
+
+The final revised V1 evaluation was saved in:
+
+`results/classification_v1_improved_v4_results.json`
+
+All 15 ticket predictions matched their expected category and priority.
+
+**Important limitation:** The improved prompts were refined after reviewing errors on the same golden dataset. This creates a risk of overfitting. The 100% accuracy should not be interpreted as guaranteed performance on unseen tickets. Independent test data is required to assess generalisation.
 
 ### Experiment 2: Reasoning Comparison
 
@@ -326,21 +350,32 @@ python main.py
 
 The application displays the saved experiment results from the `results/` directory.
 
-Verify the improved classification results:
+### Verify Saved Classification Results
+
+The final V1 result can be inspected using:
+
+```powershell
+Get-Content results\classification_v1_improved_v4_results.json
+```
+
+The saved V1 evaluation contains:
+
+```text
+Total Tickets: 15
+Correct Predictions: 15
+Incorrect Predictions: 0
+Accuracy: 100.00%
+```
+
+These results are based on the completed evaluation of the 15-ticket golden dataset.
+
+The existing verification script can also be run:
 
 ```bash
 python verify_results.py
 ```
 
-Expected classification verification:
-
-```text
-v1_improved : 15 / 15 = 100.0 %
-v2_improved : 15 / 15 = 100.0 %
-v3_improved : 15 / 15 = 100.0 %
-```
-
-These results are based on the existing saved experiment outputs.
+Its output depends on the result files and versions checked by that script.
 
 ## 7. Running Automated Tests
 
@@ -391,6 +426,7 @@ The command completed successfully without syntax errors.
 - LLMs may generate unsupported or incorrect information.
 - API rate limits and service availability can affect experiment execution.
 - The reasoning experiment is too small to establish general conclusions about prompting strategies.
+- The final 100% classification accuracy is measured on the prompt-refinement dataset, not an independent test dataset.
 
 ## 9. Responsible AI and Fairness
 
@@ -425,4 +461,4 @@ GitHub: [@kalyanasundar66](https://github.com/kalyanasundar66)
 
 ---
 
-**Project Status:** Experiments completed, 22 automated tests passed, and Python compilation verified.
+**Project Status:** Experiments completed, final improved V1 classification evaluation achieved 15/15 (100%) on the golden dataset, 22 automated tests passed, and Python compilation verified.

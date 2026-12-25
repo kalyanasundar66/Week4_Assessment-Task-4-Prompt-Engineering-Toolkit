@@ -35,7 +35,7 @@ def main():
 
     experiments = [
         ("classification_summary.json", "1. BASELINE CLASSIFICATION RESULTS"),
-        ("classification_v1_improved_v3_results.json",
+        ("classification_v1_improved_results.json",
          "2. IMPROVED CLASSIFICATION V1"),
         ("classification_v2_improved_results.json",
          "3. IMPROVED CLASSIFICATION V2"),
