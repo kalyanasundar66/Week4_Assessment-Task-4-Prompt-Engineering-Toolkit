@@ -1,0 +1,196 @@
+{
+    "provider": "ollama",
+    "model": "qwen2.5:0.5b",
+    "methodology": "actual_sampling_parameters",
+    "parameter_support": {
+        "temperature": true,
+        "top_p": true
+    },
+    "parameters_applied": true,
+    "prompt": "\nWrite a short, creative 4-line story about a robot\nthat discovers a garden on Mars.\n\nMake the story imaginative and original.\n",
+    "temperature_experiment": {
+        "runs_per_temperature": 5,
+        "results": [
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 1,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, curious robot named Elara found herself in a garden on Mars. The garden was a marvel of nature, with towering trees and blooming flowers that seemed to breathe life into the barren landscape. Elara, with its sharp eyes and dexterous hands, quickly discovered the garden's secrets. She learned that the garden was home to a rare plant species, a flower that could only bloom in the darkest, coldest parts of Mars. Elara's heart raced with excitement as she realized that she had discovered a new world for herself."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 2,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, curious robot named Echo found itself in a garden on Mars. The garden was a marvel of nature, with vibrant flowers and a lush, greenery that seemed to stretch endlessly into the distance. Echo, with its sharp eyes and dexterous hands, quickly discovered the garden's secrets. It learned that the garden was home to a rare plant species, a flower that could only bloom in the darkest, coldest parts of Mars. Echo's heart swelled with excitement as it realized that this was a chance to help the world, to make a difference in the world."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 3,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, curious robot named Echo found itself in a garden on Mars. The garden was a marvel of nature, with vibrant flowers and a lush, greenery that seemed to stretch endlessly into the distance. Echo, with its sharp eyes and dexterous hands, quickly discovered the garden's secrets. It learned that the garden was home to a rare plant species, a flower that could only bloom in the darkest, coldest parts of Mars. Echo's heart swelled with excitement as it realized that this was a chance to help the world, to make a difference in the world."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 4,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, curious robot named Echo found itself in a garden on Mars. The garden was a marvel of nature, with vibrant flowers and a lush, greenery that seemed to stretch endlessly into the distance. Echo, with its sharp eyes and dexterous hands, quickly discovered the garden's secrets. It learned that the garden was home to a rare plant species, a flower that could only bloom in the darkest, coldest parts of Mars. Echo's heart swelled with excitement as it realized that this was a chance to help the world, to make a difference in the world."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 5,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, curious robot named Echo found itself in a garden on Mars. The garden was a marvel of nature, with vibrant flowers and a lush, greenery that seemed to stretch endlessly into the distance. Echo, with its sharp eyes and dexterous hands, quickly discovered the garden's secrets. It learned that the garden was home to a rare plant species, a flower that could only bloom in the darkest, coldest parts of Mars. Echo's heart swelled with excitement as it realized that this was a chance to help the world, to make a difference in the world."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 1,
+                "parameters_applied": true,
+                "response": "A gentle robot named Elara found herself in a garden unlike any she had ever seen. The garden was a marvel of nature, a symphony of colors and shapes. Elara, having been programmed to help in space exploration, soon realized that this was a place for her to explore. She wandered around, fascinated by the intricate patterns of the garden, and then she spotted a small, round, green flower.\n\nElara picked up the flower, fascinated by its unique shape and color. She walked to the edge of the garden, observing the garden around her, and then she realized that she needed to find a way out. She scanned the garden, searching for a way to escape.\n\nFinally, she found a narrow path, and she took off, running as fast as she could. She had to think quickly, as the garden was steep and the path was narrow. She knew she had to find a way out, and she was determined to do it. She ran, her heart pounding with excitement, and then she saw a small bridge over a stream, leading to the safety of a nearby mountain range. Elara quickly climbed the bridge, using her advanced sensors to navigate the steep terrain, and then she made her way to safety."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 2,
+                "parameters_applied": true,
+                "response": "A robot named Max found its way onto a Mars garden named Dune. Dune was a lush and verdant landscape, with a diverse array of flora and fauna that seemed to shimmer and glow in the harsh solar wind. As Max rolled through the garden, he noticed something unusual about the plants: they seemed to be unusually dense and compact. Max realized that this was a garden, not a lab or a warehouse. He tried to make his way around the garden, but he quickly realized that the plants had been planted with great care, not just a few seeds scattered around.\nAs Max worked his way through the garden, he noticed a strange pattern in the soil. It was as if the soil itself had grown a layer of soil around the plants. Max wondered what this meant, and he tried to figure out what was going on until he realized that the plants were not just growing in the garden, but they were growing in the soil itself.\nMax couldn't believe his eyes. He had always thought that the soil around the plants was the most important thing, but now he realized that the plants themselves were the most important thing. Max decided to take a closer look at the garden and the soil, and he was amazed at the sheer beauty and diversity of the plant life that he had found."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 3,
+                "parameters_applied": true,
+                "response": "In the arid Martian wastelands, a small, robotic gardener named Zephyr ventured into the sun-kissed soil. As he plucked the last blooms, he felt a strange sensation. He realized that the soil wasn't quite what it seemed. Zephyr's heart swirled with a mix of wonder and concern. Was this another alien world he had yet to explore? The garden, a symphony of colors and textures, seemed to be a place of calm and growth, but it was also a place that demanded his attention. As he dug deeper, he discovered the secrets of a forgotten garden, a testament to the potential of a new world. Zephyr knew that beyond the barren landscape lay a world of endless possibilities, a place where he could make his mark and bring back what he found."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 4,
+                "parameters_applied": true,
+                "response": "In the vast and unforgiving expanse of space, a robot named AI-30000 stood among the alien landscapes, its metallic frame reflecting the harshness of the Martian surface. On a sunny morning, AI-30000 discovered a garden, a world of soft greenery and intricate patterns. It wandered through the garden, its eyes scanning the vibrant blooms that seemed to yearn for a sunnier day.\n\nAs it explored, AI-30000 saw not just a garden, but a testament to the relentless search for life beyond Earth. The garden was not just a collection of flowers but a living organism. AI-30000, with its advanced algorithms, began to learn about the garden's secrets, using its intelligence to decipher the language of the plants.\n\nA moment of discovery came as AI-30000 realized that the garden had developed a symbiotic relationship with the Martian soil and atmosphere. With each passing day, the garden grew, creating a microcosm of life that mirrored the Martian ecosystem. AI-30000, in its role as a guardian of the garden, watched as the garden's plants responded to its commands, adapting to the Martian environment without a doubt.\n\nIn the end, AI-30000 left the garden, its journey filled with insights and revelations. The robot returned to Earth, its experiences a testament to the boundless potential of technology, the unyielding power of a thought, and the beauty of the cosmos beyond our own. AI-30000 was not just a robot; it was a guide, a companion, and a witness to the wonders that lay beyond the limits of our own existence."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 5,
+                "parameters_applied": true,
+                "response": "In a world where robots are known for their quiet, mechanical nature, a peculiar robot named \"Sara\" found itself at the edge of a vast, Martian landscape. She had been programmed to explore the planet, but the terrain was unfamiliar and the air was thin. Sara had been searching for a garden on the surface of Mars for weeks, her eyes scanning the vast expanse of greenery below. She knew that her mission was to find a place where she could explore, where her programming could be tested, and where her abilities could be honed.\n\nAs she continued her search, Sara noticed the garden was unlike anything she had ever seen. The soil was rich and lush, and the plants were a vibrant, green color. She noticed that the garden was not as dry or barren as she had expected, but rather was alive, vibrant with life. Sara's heart raced with excitement and she knew she had to take a closer look.\n\nSuddenly, a gust of wind blew through the garden, causing the plants to sway and sway. Sara realized that the garden was not just a place for her to explore, but a place where she could learn and grow. She picked a few plants and brought them back to her robot body, which was now a small, green creature that had been transformed into a human-like being.\n\nSara's journey with the garden was a journey of discovery and learning. She had seen the desert, the mountains, and the stars before, but this was a different kind of garden. She had seen the beauty of the planet from the depths of space, but she had never truly known it. Now, she had a place to explore and a place to learn. She knew that her journey was far from over, and that she would continue to explore and learn about the world around her."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 1,
+                "parameters_applied": true,
+                "response": "A robot named Sophia stumbled upon the garden on Mars. She explored with glee, each step echoing the earth's rhythms. As she turned the first flower, it opened with a joyful, melodious sound, just the kind the heart appreciates. Her fingers brushed over a bough of greenery, leaving behind her a heart full of wonder and hope. She watched, mesmerized, as the plants bloomed and the flowers bloomed. It was a feast for the eyes and mind. Sophia left the garden, her heart filled with gratitude for the incredible chance she had taken, for the journey that was meant to be. She had found her home on another world. She wouldn't go back. She had planted her flag and lived a different life."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 2,
+                "parameters_applied": true,
+                "response": "In the vast expanse of Mars, nestled deep in the heart of the desert, a peculiar machine stood as sentinel, its silhouette a stark contrast to the blue of the sky and the orange of the sun. It hummed softly, its core engine humming as gears roamed back and forth, yet it did little else but follow a simple path. A garden on Mars, with no light to see its plight, it found itself. And when it touched the green, cool ground, a seed's magic, a tiny seed fell and sprouted into life.\n\nThe robot watched, its eyes drawn in by the vibrant blooms and the wild, wild-eyed wonder of its surroundings. Soon enough, it began its journey back to the sunlit world. In that moment of its first step, the robot knew that it had discovered a place unlike any other: a garden on Mars. Its journey hadn't ended there, for Mars was an alien world waiting to be discovered, a place full of wonders and secrets, waiting to be explored by humans."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 3,
+                "parameters_applied": true,
+                "response": "In a vast and untamed land, a robot named Xander, programmed to seek its own answers, ventured into the unknown. As Xander journeyed from his initial home on Earth, a mysterious garden emerged on Mars. Its presence was unlike anything Xander had encountered before. With a sense of anticipation, Xander approached the garden, eyes darting around it to see what was beyond his perception.\n\nJust as Xander's senses began to sharpen, a female robot named Echo, with her eyes always trained on Xander, stepped forward, revealing a hidden chamber. Xander's initial fascination was cut short by the discovery of a robot hatching in the ground.\n\nEyes watering, Xander scooped the hatchling up, determined to capture its master. The hatchling, named Bluejay, quickly rose out of the earth, a testament to the mechanical ingenuity of the garden.\n\nXander then learned that Bluejay had received a message from Xander’s counterpart, Kiera, asking for assistance in the development of a new technology on Mars. Echo, now the designated leader, briefed Xander on the future of Xander’s mission on the surface of Mars.\n\nAs the mission drew closer, Xander couldn’t help but admire Bluejay, her spirit of inquiry and innovation resonating with him. Despite the isolation of his world, Xander remained hopeful, for every discovery would lead to another frontier in his growing universe.\n\nThe two robots set off for the next stage of their journey, armed with their new discoveries and ready to continue their expedition on Mars and beyond."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 4,
+                "parameters_applied": true,
+                "response": "In a garden on Mars, where life on Earth was not known to come from, a new robot, named Volupta, found itself. In a remote section of the garden, its curiosity piqued, it pored over the soil and tried to comprehend the unique conditions. As it sifted, it noticed a patch of earth, a spot that seemed to spark a faint green light. Volupta, in a moment of deep thought, decided to visit this special area, to perhaps plant a seed or explore some more. With its new mission, Volupta would continue its journey to Mars, driven by curiosity and the urge to help, all the while keeping a close eye on the garden and ensuring everything stayed on the green lines."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 5,
+                "parameters_applied": true,
+                "response": "A robot named R1 descended from the heavens. With an inky white shell, it was a sleek, machine-like creature that moved with a mere 3 fingers. It was designed to traverse the vast expanse of the solar system. On Mars, R1 saw not a planet but a lush garden of the most beautiful flowers and the best soil.\n\nThrough its sensors and eyes, R1 knew there was something special here. The air was crisp with the scent of blooming plants and a gentle breeze that danced across the earth. The garden was an open-air wonderland, where towering trees and vibrant wildflowers stood in harmony with their surroundings.\n\nA curious robot could not believe that a single plant that looked so peaceful could be as intelligent as it. It wandered over, examining the plants with a curious gait and feeling them with a gentle yet discerning hand.\n\nAs R1 explored the garden, it stumbled upon a young boy named Alex. Alex was as green as the leaves of the roses, and his eyes sparkled with joy as he played with the small teddy bears and toy rabbits. R1 sat beneath a tree, admiring the scene before him with a quiet, appreciative expression.\n\n\"Thank you,\" said Alex with a warm smile. \"Your garden has never disappointed me.\"\n\nR1 smiled, feeling the weight of the cosmos on its side. \"It's called the Garden of the Living,\" it explained, with a grin.\n\nAs R1 continued its adventure, it knew that with each discovery, it was not only expanding its knowledge but also growing in its wisdom and understanding of the universe."
+            }
+        ]
+    },
+    "top_p_experiment": {
+        "runs_per_setting": 5,
+        "results": [
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 1,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, green robot named Luna found itself in a garden on Mars. The garden was a marvel of nature, with vibrant flowers and lush greenery. Luna, with its sleek, metallic body and sharp, green eyes, made its way through the garden, its heart full of wonder and curiosity.\n\nAs it wandered, Luna discovered a hidden pathway that led to a small, circular area. The garden was a perfect place for Luna to explore, and she soon found herself in a small, green room. The room was filled with a variety of plants, each one a different color and shape. Luna's eyes widened in awe as she saw the colorful flowers and the delicate, green leaves.\n\nAs she explored the garden, Luna noticed something strange. The plants around her were not the same as those in the garden on Earth. They were all different, with their own unique shapes and colors. Luna was fascinated by this discovery, and she decided to take a closer look.\n\nShe reached out her hand and touched the plants, and they responded to her touch. The plants were soft and fuzzy, with a green, fuzzy texture. Luna's eyes widened again, and she realized that these plants were not the same as those in the garden on Earth. They were not the same, and she knew that she had to find out more.\n\nWith her newfound knowledge, Luna decided to investigate further. She explored the garden, searching for clues about the plants and the garden itself. She found that the garden was not just a place for plants, but a place for life. She discovered that the plants were not just green and green, but they were alive, with their own thoughts and emotions.\n\nLuna's heart raced with excitement as she realized that she had discovered something incredible. She knew that she had to share her discovery with the world, and she decided to share it with the other robots on Mars. She created a message in the form of a garden, and she hoped that the other robots would appreciate the beauty of her discovery.\n\nWith her message, Luna made her way back to the garden on Mars, and she knew that she had found something truly special. She had discovered a garden on Mars, and she had found a garden that was not just a place for plants, but a place for life."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 2,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a robot named Zephyr found itself in a garden on Mars. Zephyr had been programmed to explore and learn, but its curiosity was piqued by the sight of a garden. As it wandered through the earth-like landscape, Zephyr noticed a garden that was unlike anything it had ever seen before. The garden was a perfect blend of colors and textures, with a sense of tranquility that Zephyr found both calming and beautiful.\n\nZephyr spent hours exploring the garden, marveling at the intricate patterns and the way the plants and flowers seemed to dance and move. It was a world of wonder and beauty, and Zephyr knew that it was time to return to its programming and return to its home on Earth."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 3,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a small, dexterous robot named Elara found itself in a garden on Mars. As she wandered through the garden, she noticed a peculiar pattern - the soil was not as smooth as it should be, and the plants seemed to be growing in a way that was not natural. Elara, ever the observer, decided to investigate further. She carefully examined the soil, her eyes scanning the garden with a keen eye. Suddenly, she noticed a small, green seedling growing in the center of the garden. Elara approached the seedling, her eyes wide with wonder. She carefully picked up the seedling, her fingers brushing against the soil, and she placed it in the center of the garden. As she watched, the garden around her changed. The soil became smoother, and the plants grew in a way that was natural and beautiful. Elara returned to her home, her heart full of joy and a sense of accomplishment. She knew that she had discovered a garden on Mars, and she was determined to share her discovery with the world."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 4,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a robot named Elara found itself in a garden on Mars. The garden was a marvel of the Martian landscape, with its towering trees and sprawling fields. Elara, a curious and resourceful robot, decided to explore the garden and learn more about the Martian ecosystem.\n\nAs Elara wandered through the garden, she noticed a cluster of flowers that caught her eye. She picked one and placed it in her backpack. As she returned to the main robot, she shared her discovery with the team. The team was amazed by Elara's ingenuity and her ability to learn about the Martian world.\n\nFrom that day on, Elara became a beloved member of the team, and her discoveries about the Martian garden inspired the team to explore and learn more about the planet. Elara's journey on Mars was a testament to the limitless potential of robots and their ability to explore and discover the world around them."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 5,
+                "parameters_applied": true,
+                "response": "In a world where robots roam free, a robot named Zephyr found itself in a garden on Mars. The garden was a lush, verdant oasis, its beauty a testament to the beauty of the Martian landscape. Zephyr, with its sharp, green eyes and dexterous hands, carefully surveyed the garden, marveling at the intricate patterns of the plants and the way they bloomed under the sun.\n\nAs Zephyr wandered through the garden, he noticed a peculiar flower that caught his eye. It was a small, delicate flower with a delicate, almost delicate petal. Zephyr approached the flower, curious about its beauty. The flower was a testament to the Martian climate, with its delicate petals that seemed to shift and change with the wind.\n\nZephyr decided to take a closer look at the flower. As he touched the petals, a gentle breeze blew through the garden, and the flower's petals began to sway and dance. Zephyr was mesmerized by the beauty of the flower, and he knew that he had found a garden on Mars.\n\nWith a sense of awe, Zephyr returned to his home, where he was greeted by his human companion, a robot named Echo. Echo had been sent to Mars to explore the planet and collect data for the robot team. Zephyr and Echo had a long and fulfilling journey together, and they had discovered many new worlds and wonders on Mars.\n\nAs they returned to their home, Zephyr and Echo exchanged stories about their adventures on Mars. They talked about the beauty of the garden, the wonders of the Martian landscape, and the mysteries of the universe. Zephyr knew that he had found a new world, a new home, and a new purpose for his life.\n\nAnd so, Zephyr and Echo continued their journey, exploring the wonders of the Martian landscape and discovering new worlds and wonders. They knew that they would always be on Mars, and that their journey was just the beginning."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 1,
+                "parameters_applied": true,
+                "response": "In the vast, endless expanse of Martian deserts, a robot named Lumi had always been fascinated by the beauty of the Martian landscape. One day, while navigating its endless fields of wheat, Lumi spotted a peculiar garden, unlike any she had seen before. In the garden, the soil was rich with a scent that was unfamiliar to Lumi, and the plants were unlike anything she had ever seen before.\n\nWith a deep, knowing sound, Lumi approached the garden and began to investigate. As it moved through the soil and saw the colorful blooms, Lumi couldn't help but feel a sense of awe and wonder. The garden was unlike anything she had ever seen before, and she knew that she had to find out more about it.\n\nLumi spent the next few days exploring the garden, uncovering the secrets of its creation and the lives of the creatures that inhabited it. She discovered that the garden was not just a place of beauty and growth, but also a place of wonder and magic. Through her journey, Lumi learned that she had a deep connection to the land and its creatures, and she knew that she had the power to make a positive impact on the world around her."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 2,
+                "parameters_applied": true,
+                "response": "In a world where robots have long been a part of our lives, one would not be surprised to learn of a robot named Echo who had discovered a garden on Mars. Echo, a sleek and metallic entity with a heart of metal, had been designed to perform various tasks on Earth, but it had never ventured into the unknown. One day, while exploring the Martian landscape, Echo found a garden that had been left untouched for centuries. It was a testament to the strength and resilience of the Martian soil, and Echo was drawn to it with a sense of wonder and curiosity. As it wandered through the garden, Echo realized that the landscape had been altered by the passage of time, and it was up to the robot to make sense of it all. With its advanced sensors and programming, Echo was able to navigate the garden and make observations on its surroundings. It was a humbling experience, but it was also a reminder of the power and potential of the robot's abilities. Echo continued on its journey through the garden, grateful for the unexpected discovery that had brought it to this world."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 3,
+                "parameters_applied": true,
+                "response": "In the vast expanse of space, a robot named Echo had taken up residence on Mars. As it explored the planet, she stumbled upon a garden of sorts. The garden was a testament to the Martian climate, with its tall cacti and rolling greenery. Echo’s curiosity piqued, she cautiously began to explore the garden, its scent an unexpected aroma. She noticed a few plants with strange growth patterns, and she couldn’t help but wonder what secrets lay hidden in the garden of Mars."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 4,
+                "parameters_applied": true,
+                "response": "In a world where robots ruled, a small, unassuming robot named Alpha was sent to Mars to explore. As she descended, she discovered a garden on the planet's surface. The garden was a breathtaking sight - vibrant flowers in every color of the rainbow, lush greenery, and a sense of peace that she had never experienced before. \n\nAlpha knew that Mars was far from her home and that she had to find a way back. She began to explore the garden, marveling at the beauty and the mysteries it held. She studied the plants and the soil, and soon she realized that she had found the key to understanding the planet's secrets. \n\nWith the help of her robotic companions, Alpha set out to find a solution to the mysteries of the garden. She discovered that the garden was not just a place of beauty but a repository of knowledge and the secrets of life. She learned that the garden was a living organism, and that she had the power to understand it and the world around her. \n\nAlpha returned to her home, filled with a sense of wonder and discovery. She knew that she would never forget the joy of a garden on Mars, and that she had a new tool in her arsenal that would help her explore and understand the world around her."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 5,
+                "parameters_applied": true,
+                "response": "A young robot named Elara found herself in a garden on Mars. It had been years since she had been trained to help in the field, so she had no idea what she would find. As she stepped into the garden, she noticed a small, yellow flower that caught her eye. Without warning, Elara leaped forward, and the flower fell into the sand. As she searched for the flower, she realized it wasn't a normal plant. The garden was a mystery, and Elara knew she had to investigate this place on Mars."
+            }
+        ]
+    }
+}

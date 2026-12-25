@@ -1,0 +1,49 @@
+{
+    "provider": "ollama",
+    "model": "qwen2.5:0.5b",
+    "methodology": "actual_sampling_parameters",
+    "temperature_analysis": {
+        "0.0": {
+            "total_responses": 5,
+            "unique_responses": 2,
+            "unique_response_ratio": 40.0,
+            "average_word_count": 102.6,
+            "vocabulary_diversity": 0.1618
+        },
+        "0.7": {
+            "total_responses": 5,
+            "unique_responses": 5,
+            "unique_response_ratio": 100.0,
+            "average_word_count": 231.2,
+            "vocabulary_diversity": 0.3235
+        },
+        "1.2": {
+            "total_responses": 5,
+            "unique_responses": 5,
+            "unique_response_ratio": 100.0,
+            "average_word_count": 187.8,
+            "vocabulary_diversity": 0.4441
+        }
+    },
+    "top_p_analysis": {
+        "0.3": {
+            "total_responses": 5,
+            "unique_responses": 5,
+            "unique_response_ratio": 100.0,
+            "average_word_count": 241.0,
+            "vocabulary_diversity": 0.2456
+        },
+        "0.95": {
+            "total_responses": 5,
+            "unique_responses": 5,
+            "unique_response_ratio": 100.0,
+            "average_word_count": 160.6,
+            "vocabulary_diversity": 0.3313
+        }
+    },
+    "metric_definitions": {
+        "unique_response_ratio": "Percentage of distinct normalized responses.",
+        "average_word_count": "Average number of words per generated response.",
+        "vocabulary_diversity": "Unique words divided by total words."
+    }
+}
