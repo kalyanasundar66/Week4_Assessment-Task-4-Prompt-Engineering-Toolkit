@@ -2,7 +2,7 @@
 
 A practical Python-based Prompt Engineering Toolkit that explores how prompt design, reasoning instructions, structured outputs, and sampling parameters influence the quality, consistency, and reliability of Large Language Model (LLM) responses.
 
-The project uses the Google Gemini API and local Ollama models to perform reproducible prompt engineering experiments.
+The project uses Google Gemini and locally hosted Ollama models to conduct prompt engineering experiments, evaluate model outputs, and compare different prompting strategies.
 
 ## 1. Project Objectives
 
@@ -26,7 +26,7 @@ The project uses the Google Gemini API and local Ollama models to perform reprod
 | Python | Main programming language |
 | Google Gemini API | Cloud LLM provider |
 | Ollama | Local LLM execution |
-| Qwen 2.5 0.5B | Local sampling experiment model |
+| Qwen 2.5 | Local language models |
 | google-genai | Gemini API integration |
 | ollama | Ollama Python integration |
 | Pydantic | Structured output validation |
@@ -36,9 +36,16 @@ The project uses the Google Gemini API and local Ollama models to perform reprod
 | tiktoken | Token counting |
 | python-dotenv | Environment variable management |
 
-**Models used:**
-- Gemini: `gemini-3.5-flash-lite`
-- Ollama: `qwen2.5:0.5b`
+### Models used
+
+| Experiment | Model |
+|---|---|
+| Gemini experiments | gemini-3.5-flash-lite |
+| Default local configuration | qwen2.5:1.5b |
+| Improved classification evaluations | qwen2.5:3b |
+| Sampling experiments | qwen2.5:0.5b |
+
+**Reproducibility note:** The latest improved classification evaluations used Qwen2.5 3B through a temporary environment variable override. The project's default `.env` configuration remains Qwen2.5 1.5B. Sampling experiments used Qwen2.5 0.5B. Results from different model configurations should not be treated as directly interchangeable.
 
 ## 3. Project Structure
 
@@ -119,11 +126,13 @@ Prompt Engineering Toolkit/
 The classification experiment evaluates customer support tickets using three categories and three priority levels.
 
 **Categories**
+
 - Billing
 - Technical
 - Account
 
 **Priority levels**
+
 - High
 - Medium
 - Low
@@ -131,6 +140,8 @@ The classification experiment evaluates customer support tickets using three cat
 The original golden dataset contains 15 tickets.
 
 #### 4.1 Baseline evaluation
+
+Three baseline prompting strategies were evaluated.
 
 | Prompt Version | Correct | Accuracy |
 |---|---:|---:|
@@ -141,13 +152,15 @@ The original golden dataset contains 15 tickets.
 #### 4.2 Prompt improvement strategy
 
 Three improved prompts were developed using:
+
 - Clearer instructions.
 - Role and task definitions.
 - Category definitions.
 - Priority definitions.
-- Decision-making rules.
-- Few-shot examples.
-- Explicit output constraints.
+- Explicit decision-making rules.
+- Examples and task-specific distinctions.
+- Output format constraints.
+- Instructions to avoid unsupported assumptions.
 
 A separate development dataset was created to guide prompt improvements without repeatedly tuning against the golden dataset.
 
@@ -164,7 +177,7 @@ The development dataset contains 15 synthetic customer support tickets.
 
 #### 4.4 Final development evaluation
 
-All three improved prompts achieved 100% accuracy on the development dataset after refinement.
+All three improved prompts achieved 100% accuracy on the development dataset.
 
 | Improved Prompt | Correct | Incorrect | Accuracy |
 |---|---:|---:|---:|
@@ -172,44 +185,57 @@ All three improved prompts achieved 100% accuracy on the development dataset aft
 | V2 Improved | 15/15 | 0 | 100% |
 | V3 Improved | 15/15 | 0 | 100% |
 
+**Development evaluation metrics**
+
+| Metric | V1 Improved | V2 Improved | V3 Improved |
+|---|---:|---:|---:|
+| Combined Accuracy | 100% | 100% | 100% |
+| Category Accuracy | 100% | 100% | 100% |
+| Priority Accuracy | 100% | 100% | 100% |
+
 #### 4.5 Improved prompts: Golden-set evaluation
 
-| Prompt Version | Correct | Accuracy |
-|---|---:|---:|
-| V1 Improved | 13/15 | 86.67% |
-| V2 Improved | 12/15 | 80.00% |
-| V3 Improved | 12/15 | 80.00% |
+The latest golden-set evaluation produced the following results.
+
+| Prompt Version | Correct | Incorrect | Accuracy |
+|---|---:|---:|---:|
+| V1 Improved | 15/15 | 0 | 100% |
+| V2 Improved | 8/15 | 7 | 53.33% |
+| V3 Improved | 9/15 | 6 | 60% |
 
 **Detailed evaluation metrics**
 
 | Metric | V1 Improved | V2 Improved | V3 Improved |
 |---|---:|---:|---:|
-| Combined Accuracy | 86.67% | 80.00% | 80.00% |
-| Category Accuracy | 100% | 100% | 100% |
-| Priority Accuracy | 86.67% | 80.00% | 80.00% |
+| Combined Accuracy | 100% | 53.33% | 60% |
+| Category Accuracy | 100% | 100% | 86.67% |
+| Priority Accuracy | 100% | 53.33% | 73.33% |
 
 #### 4.6 Baseline versus improved comparison
 
-| Prompt Version | Baseline Accuracy | Improved Accuracy | Change |
+| Prompt Version | Baseline Accuracy | Latest Improved Accuracy | Change |
 |---|---:|---:|---:|
-| V1 | 93.33% | 86.67% | -6.66 percentage points |
-| V2 | 66.67% | 80.00% | +13.33 percentage points |
-| V3 | 93.33% | 80.00% | -13.33 percentage points |
+| V1 | 93.33% | 100% | +6.67 percentage points |
+| V2 | 66.67% | 53.33% | -13.34 percentage points |
+| V3 | 93.33% | 60% | -33.33 percentage points |
 
-**Key observations**
+#### 4.7 Key observations
 
-- V1 baseline achieved the highest golden-set accuracy at 93.33%.
-- V2 improved from 66.67% to 80.00%.
-- V1 and V3 improved prompts scored lower than their respective baselines.
-- All six evaluations achieved 100% category accuracy.
-- Remaining classification errors were related to priority prediction.
-- Development results were higher than golden-set results.
+- V1 Improved achieved the highest golden-set accuracy at 100%.
+- V1 Improved achieved 100% accuracy on both golden and development datasets.
+- V2 and V3 achieved 100% development accuracy but lower golden-set accuracy.
+- V2 maintained 100% category accuracy but had priority classification errors.
+- V3 had both category and priority classification errors.
+- Priority classification was a major weakness in the earlier prompt versions.
+- Explicit category distinctions and priority rules helped address classification errors.
 
-**Conclusion**
+**Final conclusion**
 
-Prompt improvements did not consistently improve performance on independent evaluation examples. V2 showed a measurable improvement, while V1 and V3 did not.
+V1 Improved is the best-performing prompt among the three versions in the latest golden-set evaluation.
 
-This demonstrates why prompt performance must be evaluated using independent datasets.
+It achieved 15/15 correct predictions on the golden dataset and 15/15 on the development dataset.
+
+However, the datasets contain only 30 synthetic examples combined. These results do not establish perfect generalization to unseen real-world customer support tickets.
 
 ### Experiment 2: Reasoning Comparison
 
@@ -239,7 +265,7 @@ This experiment investigates how temperature and top-p influence creative text g
 
 **Provider:** Ollama
 
-#### 4.3.1 Temperature experiment
+#### 3.1 Temperature experiment
 
 Top-p was kept fixed at 0.95 while temperature was varied.
 
@@ -257,7 +283,7 @@ Top-p was kept fixed at 0.95 while temperature was varied.
 | 0.7 | 5/5 | 100% | 0.3235 |
 | 1.2 | 5/5 | 100% | 0.4441 |
 
-#### 4.3.2 Top-p experiment
+#### 3.2 Top-p experiment
 
 Temperature was kept fixed at 0.7 while top-p was varied.
 
@@ -273,14 +299,14 @@ Temperature was kept fixed at 0.7 while top-p was varied.
 | 0.3 | 5/5 | 100% | 0.2456 |
 | 0.95 | 5/5 | 100% | 0.3313 |
 
-#### 4.3.3 Evaluation metrics
+#### 3.3 Evaluation metrics
 
 - **Unique responses:** Number of distinct normalized responses.
 - **Unique response ratio:** Percentage of generations that are distinct.
 - **Average word count:** Average words per generated response.
 - **Vocabulary diversity:** Unique words divided by total words.
 
-#### 4.3.4 Key observations
+#### 3.4 Key observations
 
 - Temperature 0.0 produced two distinct responses from five generations.
 - Temperature 0.7 and 1.2 each produced five distinct responses.
@@ -288,16 +314,18 @@ Temperature was kept fixed at 0.7 while top-p was varied.
 - Top-p 0.95 achieved greater vocabulary diversity than top-p 0.3.
 - The observations suggest that sampling settings influenced response variation in this experiment.
 
-#### 4.3.5 Implementation
+#### 3.5 Implementation
 
-The project supports two LLM providers:
+The project supports two LLM providers.
 
 **Gemini**
+
 - Cloud-based generation.
 - Preserves the original Gemini experiments.
 - The selected Gemini model did not support the requested temperature and top-p controls in the original experiment.
 
 **Ollama**
+
 - Local model execution.
 - Actual temperature and top-p options are passed through the Ollama API.
 - Used for the 25-generation sampling experiment.
@@ -324,7 +352,7 @@ Used Pydantic to validate generated structured output.
 
 Compared extraction with and without JSON mode.
 
-**Prompt improvements**
+#### Prompt improvements
 
 - Extract only explicitly stated skills and competencies.
 - Do not treat job titles as skills.
@@ -334,7 +362,7 @@ Compared extraction with and without JSON mode.
 - Avoid duplicate skills.
 - Return only the required JSON structure.
 
-**Recorded results**
+#### Recorded results
 
 | Metric | Without JSON Mode | With JSON Mode |
 |---|---:|---:|
@@ -346,7 +374,7 @@ Compared extraction with and without JSON mode.
 | Average Skill Precision | 96.00% | 100.00% |
 | Average Skill Recall | 93.33% | 100.00% |
 
-**Observations**
+#### Observations
 
 - Both approaches generated five valid outputs.
 - Both achieved 100% name and experience accuracy.
@@ -386,7 +414,7 @@ Results are saved in:
 - Python 3.x
 - Git
 - Google Gemini API key for Gemini experiments
-- Ollama installed for local sampling experiments
+- Ollama installed for local model experiments
 - Internet connection for Gemini API experiments
 
 ### Step 1: Clone the repository
@@ -425,24 +453,23 @@ Create a `.env` file in the project root.
 
 Use `.env.example` as a reference.
 
-For Gemini:
+**For Gemini:**
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 
 LLM_PROVIDER=gemini
-OLLAMA_MODEL=qwen2.5:0.5b
 ```
 
-For Ollama:
+**For Ollama:**
 
 ```env
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-3.5-flash-lite
 
 LLM_PROVIDER=ollama
-OLLAMA_MODEL=qwen2.5:0.5b
+OLLAMA_MODEL=qwen2.5:1.5b
 ```
 
 The Ollama provider does not require a Gemini API key when selected.
@@ -455,10 +482,10 @@ Install Ollama from:
 
 https://ollama.com/
 
-Download the local model:
+Download the default local model:
 
 ```powershell
-ollama pull qwen2.5:0.5b
+ollama pull qwen2.5:1.5b
 ```
 
 Check installed models:
@@ -470,7 +497,13 @@ ollama list
 Verify the model:
 
 ```powershell
-ollama run qwen2.5:0.5b
+ollama run qwen2.5:1.5b
+```
+
+For the improved classification evaluations documented in this README, Qwen2.5 3B was used instead:
+
+```powershell
+ollama pull qwen2.5:3b
 ```
 
 ## 6. Running the Project
@@ -507,6 +540,18 @@ python -c "from src.evaluation import evaluate_development; evaluate_development
 
 ```powershell
 python -c "from src.evaluation import evaluate_development; evaluate_development('v3_improved')"
+```
+
+**Reproduce the latest V1 development evaluation with Qwen2.5 3B**
+
+```powershell
+python -c "import os; os.environ['OLLAMA_MODEL']='qwen2.5:3b'; from src.evaluation import evaluate_development; evaluate_development('v1_improved')"
+```
+
+**Reproduce the latest V1 golden evaluation with Qwen2.5 3B**
+
+```powershell
+python -c "import os; os.environ['OLLAMA_MODEL']='qwen2.5:3b'; from src.evaluation import evaluate_improved_v1; evaluate_improved_v1()"
 ```
 
 **Reasoning comparison**
@@ -558,10 +603,10 @@ python -m src.prompt_improvement
 
 ### Inspect saved results
 
-Golden-set summary:
+Golden-set results:
 
 ```powershell
-Get-Content results\classification_summary.json
+Get-Content results\classification_v1_improved_v4_results.json
 ```
 
 Development results:
@@ -605,13 +650,15 @@ Run the complete test suite:
 python -m pytest -v
 ```
 
-**Verified test results**
+### Verified test results
 
 | Metric | Result |
 |---|---:|
 | Tests Collected | 22 |
 | Tests Passed | 22 |
 | Tests Failed | 0 |
+
+**Execution time:** 14.43 seconds.
 
 The test suite covers:
 
@@ -637,8 +684,9 @@ A successful run completes without syntax errors.
 
 - The datasets are small and may not represent real-world situations.
 - Classification accuracy may be affected by overfitting to development examples.
-- All three improved prompts achieved 100% development accuracy, but their golden-set accuracy was lower.
-- Only V2 improved over its baseline in the golden-set evaluation.
+- The latest V1 improved prompt achieved 100% on both the golden and development datasets, but this does not guarantee performance on unseen tickets.
+- V2 and V3 achieved 100% development accuracy but lower golden-set accuracy.
+- Improved prompt results depend on the selected model and configuration.
 - Sampling experiments use only five runs per setting.
 - Sampling diversity metrics do not directly measure creativity or response quality.
 - The Gemini sampling results and Ollama sampling results use different providers and must be interpreted separately.
@@ -660,6 +708,7 @@ A successful run completes without syntax errors.
 - Evaluate prompt performance on independent datasets before production deployment.
 - Avoid training or evaluating prompts using leaked or duplicated test examples.
 - Document model limitations and evaluation methodology transparently.
+- Monitor classification errors across different ticket types and customer groups.
 
 ## 10. Future Improvements
 
@@ -674,6 +723,7 @@ A successful run completes without syntax errors.
 - Add formal automated tests for retry behavior and sampling configuration.
 - Repeat sampling experiments with more generations.
 - Compare multiple local and cloud models using the same experimental design.
+- Evaluate classification consistency across repeated runs.
 
 ## 11. Author
 
@@ -687,4 +737,4 @@ GitHub: [@kalyanasundar66](https://github.com/kalyanasundar66)
 
 ---
 
-**Project Status:** Prompt engineering experiments implemented and evaluated. Baseline and improved prompts were compared on the original golden dataset. Structured resume extraction, reasoning comparison, prompt improvement, and sampling experiments were completed. The Ollama sampling experiment applied actual temperature and top-p settings and evaluated response diversity across 25 generations. All 22 existing automated tests passed.
+**Project Status:** Prompt engineering experiments implemented and evaluated. Baseline and improved prompts were compared using golden and development datasets. The latest V1 improved classification prompt achieved 100% accuracy on both datasets using Qwen2.5 3B. Reasoning comparison, structured resume extraction, prompt improvement, and sampling experiments were completed. The Ollama sampling experiment applied temperature and top-p settings and evaluated response diversity across 25 generations. All 22 existing automated tests passed.

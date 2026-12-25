@@ -2,11 +2,11 @@
     "version": "v2_improved",
     "dataset": "golden_tickets.json",
     "total": 15,
-    "correct": 12,
-    "incorrect": 3,
-    "accuracy": 80.0,
+    "correct": 8,
+    "incorrect": 7,
+    "accuracy": 53.33,
     "category_accuracy": 100.0,
-    "priority_accuracy": 80.0,
+    "priority_accuracy": 53.33,
     "details": [
         {
             "id": "T001",
@@ -53,40 +53,40 @@
             "expected_category": "Billing",
             "predicted_category": "Billing",
             "expected_priority": "Low",
-            "predicted_priority": "Medium",
+            "predicted_priority": "Low",
             "category_correct": true,
-            "priority_correct": false,
-            "correct": false
+            "priority_correct": true,
+            "correct": true
         },
         {
             "id": "T006",
             "expected_category": "Technical",
             "predicted_category": "Technical",
             "expected_priority": "High",
-            "predicted_priority": "High",
+            "predicted_priority": "Medium",
             "category_correct": true,
-            "priority_correct": true,
-            "correct": true
+            "priority_correct": false,
+            "correct": false
         },
         {
             "id": "T007",
             "expected_category": "Technical",
             "predicted_category": "Technical",
             "expected_priority": "Medium",
-            "predicted_priority": "Medium",
+            "predicted_priority": "Low",
             "category_correct": true,
-            "priority_correct": true,
-            "correct": true
+            "priority_correct": false,
+            "correct": false
         },
         {
             "id": "T008",
             "expected_category": "Technical",
             "predicted_category": "Technical",
             "expected_priority": "High",
-            "predicted_priority": "High",
+            "predicted_priority": "Medium",
             "category_correct": true,
-            "priority_correct": true,
-            "correct": true
+            "priority_correct": false,
+            "correct": false
         },
         {
             "id": "T009",
@@ -123,20 +123,20 @@
             "expected_category": "Account",
             "predicted_category": "Account",
             "expected_priority": "Medium",
-            "predicted_priority": "Medium",
+            "predicted_priority": "Low",
             "category_correct": true,
-            "priority_correct": true,
-            "correct": true
+            "priority_correct": false,
+            "correct": false
         },
         {
             "id": "T013",
             "expected_category": "Account",
             "predicted_category": "Account",
             "expected_priority": "High",
-            "predicted_priority": "High",
+            "predicted_priority": "Medium",
             "category_correct": true,
-            "priority_correct": true,
-            "correct": true
+            "priority_correct": false,
+            "correct": false
         },
         {
             "id": "T014",
