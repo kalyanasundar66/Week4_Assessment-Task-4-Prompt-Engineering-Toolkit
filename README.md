@@ -47,18 +47,19 @@ Prompt Engineering Toolkit/
 │   ├── bad_prompts.json
 │   ├── classification_v1.txt
 │   ├── classification_v2.txt
-│   └── classification_v3.txt
+│   ├── classification_v3.txt
+│   ├── classification_v1_improved.txt
+│   ├── classification_v2_improved.txt
+│   └── classification_v3_improved.txt
 │
 ├── results/
 │   ├── .gitkeep
 │   ├── classification_summary.json
 │   ├── classification_v1_results.json
-│   ├── classification_v1_improved_results.json
-│   ├── classification_v1_improved_v2_results.json
-│   ├── classification_v1_improved_v3_results.json
 │   ├── classification_v2_results.json
-│   ├── classification_v2_improved_results.json
 │   ├── classification_v3_results.json
+│   ├── classification_v1_improved_results.json
+│   ├── classification_v2_improved_results.json
 │   ├── classification_v3_improved_results.json
 │   ├── reasoning_results.json
 │   ├── sampling_results.json
@@ -140,7 +141,7 @@ Compared three prompt engineering approaches on the same 15-ticket dataset.
 
 The improved versions achieved 15/15 correct classifications on the evaluation dataset.
 
-Important: The improved prompts were refined after reviewing errors on the same golden dataset. This creates a risk of overfitting. The 100% accuracy should not be interpreted as guaranteed performance on unseen tickets.
+**Important limitation:** The improved prompts were refined after reviewing errors on the same golden dataset. This creates a risk of overfitting. The 100% accuracy should not be interpreted as guaranteed performance on unseen tickets.
 
 ### Experiment 2: Reasoning Comparison
 
@@ -183,7 +184,7 @@ The task was to generate a short creative story about a robot discovering a gard
 | 0.3 | 0.7 | 5 |
 | 0.95 | 0.7 | 5 |
 
-Total generated responses: 25.
+Total generated responses: **25**
 
 **Observations**
 
@@ -206,10 +207,6 @@ Created five sample resume paragraphs and extracted:
 Used Pydantic to validate the generated structured output.
 
 Compared extraction with and without JSON mode.
-
-**Baseline results before prompt improvement**
-
-The initial prompt produced extra skills in some cases, reducing skill precision.
 
 **Prompt improvement**
 
@@ -269,7 +266,7 @@ The original and improved prompts and their responses are saved in `results/prom
 
 ### Prerequisites
 
-- Python 3.11 or later.
+- Python 3.14.10 (the version used for project verification).
 - Git.
 - Google Gemini API key.
 - Internet connection for API-based experiments.
@@ -301,7 +298,7 @@ Activate it on Windows PowerShell:
 ### Step 3: Install Dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
 ### Step 4: Configure Environment Variables
@@ -360,7 +357,7 @@ python -m pytest -v
 | Tests Collected | 22 |
 | Tests Passed | 22 |
 | Tests Failed | 0 |
-| Execution Time | 0.62 seconds |
+| Execution Time | 0.58 seconds |
 
 The test suite covers:
 
