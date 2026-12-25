@@ -1,0 +1,93 @@
+
+[
+  {
+    "id": "D001",
+    "ticket": "A customer reports that an annual membership renewal was processed twice, resulting in an extra payment.",
+    "category": "Billing",
+    "priority": "High"
+  },
+  {
+    "id": "D002",
+    "ticket": "A customer asks for a breakdown of the taxes listed on their latest statement.",
+    "category": "Billing",
+    "priority": "Low"
+  },
+  {
+    "id": "D003",
+    "ticket": "A payment is shown as pending, and the customer wants to know whether another payment attempt is necessary.",
+    "category": "Billing",
+    "priority": "Medium"
+  },
+  {
+    "id": "D004",
+    "ticket": "A customer reports that a payment was taken but the service credit was not added to their balance.",
+    "category": "Billing",
+    "priority": "High"
+  },
+  {
+    "id": "D005",
+    "ticket": "A customer requests information about the payment methods accepted by the company.",
+    "category": "Billing",
+    "priority": "Low"
+  },
+  {
+    "id": "D006",
+    "ticket": "The application freezes during checkout, preventing customers from completing purchases.",
+    "category": "Technical",
+    "priority": "High"
+  },
+  {
+    "id": "D007",
+    "ticket": "A notification appears several seconds later than expected, but all application functions work.",
+    "category": "Technical",
+    "priority": "Low"
+  },
+  {
+    "id": "D008",
+    "ticket": "The inventory synchronization process fails, leaving staff unable to update stock records.",
+    "category": "Technical",
+    "priority": "High"
+  },
+  {
+    "id": "D009",
+    "ticket": "The application occasionally displays an outdated status until the page is refreshed.",
+    "category": "Technical",
+    "priority": "Medium"
+  },
+  {
+    "id": "D010",
+    "ticket": "A customer asks how to change the language displayed in the application.",
+    "category": "Technical",
+    "priority": "Low"
+  },
+  {
+    "id": "D011",
+    "ticket": "A user reports that an unknown device has accessed their account and requests immediate security assistance.",
+    "category": "Account",
+    "priority": "High"
+  },
+  {
+    "id": "D012",
+    "ticket": "A user wants to change the phone number associated with their account.",
+    "category": "Account",
+    "priority": "Medium"
+  },
+  {
+    "id": "D013",
+    "ticket": "A user cannot access their account because the authentication system repeatedly rejects valid credentials.",
+    "category": "Account",
+    "priority": "High"
+  },
+  {
+    "id": "D014",
+    "ticket": "A user wants to change the preferred name displayed in their personal settings.",
+    "category": "Account",
+    "priority": "Low"
+  },
+  {
+    "id": "D015",
+    "ticket": "A user requests assistance transferring ownership of an existing workspace to another administrator.",
+    "category": "Account",
+    "priority": "Medium"
+  }
+]

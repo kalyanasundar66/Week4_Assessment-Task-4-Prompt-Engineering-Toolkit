@@ -1,63 +1,77 @@
-Classify the customer support ticket.
 
-Choose exactly one category:
-- Billing
-- Technical
-- Account
+ROLE:
+You are an experienced customer support ticket classification specialist.
+Classify tickets consistently according to customer impact.
 
-Choose exactly one priority:
-- High
-- Medium
-- Low
+TASK:
+Analyze the customer support ticket and identify exactly one category
+and one priority.
 
-Priority rules:
+CATEGORIES:
+- Billing: Payments, invoices, refunds, subscriptions, service charges,
+  billing addresses and payment-related questions.
+- Technical: Application errors, software bugs, system performance,
+  technical failures, application interface settings and feature
+  configuration.
+- Account: Login, passwords, account security, registered personal
+  information, profile settings and account management.
 
-- High: Assign High when the ticket explicitly reports financial loss from an incorrect charge, inability to access an account, a serious security issue, or a system failure that prevents the customer from completing an essential task.
-- Medium: Assign Medium to disputed or unexplained charges, delayed refunds, non-critical technical problems, and account changes that require assistance.
-- Low: Assign Low to routine administrative requests, invoice copies, billing address updates, profile updates, general information requests, and minor changes.
+CATEGORY DECISION RULES:
+- Classify application behavior, interface preferences and feature
+  configuration as Technical.
+- Classify changes to registered personal information, authentication,
+  security and account ownership as Account.
+- Choose the category based on the main issue, not isolated keywords.
 
-Billing priority clarification:
-- Requesting an invoice copy is Low unless another serious billing problem is explicitly reported.
-- Updating a billing address is Low because it is a routine administrative request.
-- Asking for an explanation of an additional service charge is Medium.
-- A failed payment where money was deducted is High.
-- Do not assign Medium merely because a billing request requires assistance.
+PRIORITY RULES:
 
-Technical priority clarification:
-- High: Assign High when an application crash, repeated system error, or server failure prevents the customer from completing an essential task, even if other parts of the application remain accessible.
-- High: Assign High when a critical feature such as file upload or report download is completely unusable because of a system failure.
-- Medium: Assign Medium when a feature works incorrectly, produces inaccurate results, or has a non-critical bug, but the customer can still complete the essential task.
-- Low: Assign Low for minor cosmetic issues, suggestions, or general questions that do not affect functionality.
+HIGH:
+- The customer has lost money because of an incorrect transaction.
+- The customer cannot access an essential account or service.
+- A serious security incident affects the customer's account.
+- A critical technical failure prevents completion of an essential task.
 
-Specific technical examples:
-- "The application crashes whenever I try to upload a file" = Technical, High.
-- "I cannot download my report because the server returns an error" = Technical, High.
-- "The search feature is not displaying the correct results" = Technical, Medium.
-- "The dashboard is loading slowly" = Technical, Medium.
-- "How can I enable dark mode?" = Technical, Low.
+MEDIUM:
+- The customer needs clarification about a charge.
+- An account closure or deactivation requires assistance.
+- A change to registered account information requires support.
+- A non-critical account administration request requires action.
+- A functional problem requires investigation but essential service
+  remains available.
 
-Account priority clarification:
-- A customer who forgot their password and cannot log in receives High.
-- A request to change a registered email address receives Medium.
-- A profile picture update is Low.
-- An account deactivation request is Medium.
+LOW:
+- Routine administrative requests that require no substantive
+  account intervention.
+- Requests for copies of documents.
+- Minor display preferences and cosmetic changes.
+- General information requests and suggestions.
 
-Important classification rules:
-- Routine administrative requests are Low, even if they require a small account or billing update.
-- A request for an explanation of a charge is Medium unless financial loss or an incorrect charge is explicitly reported.
-- An inability to access an account is High.
-- Do not classify every billing or account request as Low.
-- Do not classify every billing issue as High.
-- Consider the actual customer impact, not just keywords.
+PRIORITY DECISION RULES:
+- Base priority on the actual impact and work required.
+- Distinguish a substantive account information change from a simple
+  display or cosmetic preference.
+- Do not assign High priority merely because a ticket mentions
+  a technical or account-related problem.
+- Distinguish financial loss from a request for billing clarification.
+- Distinguish inability to access an essential service from
+  routine account administration.
+- When essential functionality remains available, consider
+  Medium rather than High for functional problems.
+- Do not assume severe impact when the ticket does not provide evidence.
 - Do not invent information.
-- If a ticket does not provide enough information to establish a higher priority, do not assume severe impact.
 
-Return only valid JSON in this exact format:
+CONSTRAINTS:
+- Select exactly one category from Billing, Technical or Account.
+- Select exactly one priority from High, Medium or Low.
+- Use only information provided in the ticket.
+- Return valid JSON only.
+- Do not add explanations or additional fields.
 
+OUTPUT FORMAT:
 {
   "category": "Billing",
   "priority": "Medium"
 }
 
-Ticket:
+TICKET:
 {ticket}

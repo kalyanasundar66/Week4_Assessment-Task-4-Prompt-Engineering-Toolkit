@@ -1,4 +1,3 @@
-
 import json
 from pathlib import Path
 
@@ -31,8 +30,17 @@ def classify_ticket(ticket: str, version: str) -> dict:
     try:
         result = json.loads(response)
 
+        if not isinstance(result, dict):
+            raise ValueError("Response is not a JSON object")
+
         category = result.get("category")
         priority = result.get("priority")
+
+        if isinstance(category, str):
+            category = category.strip().title()
+
+        if isinstance(priority, str):
+            priority = priority.strip().title()
 
         if category not in ["Billing", "Technical", "Account"]:
             raise ValueError("Invalid category")
@@ -46,7 +54,10 @@ def classify_ticket(ticket: str, version: str) -> dict:
         }
 
     except (json.JSONDecodeError, ValueError, AttributeError) as error:
-        print(f"Classification error: {error}")
+        print("\nCLASSIFICATION ERROR")
+        print(f"Error: {error}")
+        print(f"Raw model response: {response!r}\n")
+
         return {
             "category": None,
             "priority": None

@@ -1,9 +1,12 @@
 {
     "version": "v1",
+    "dataset": "golden_tickets.json",
     "total": 15,
-    "correct": 12,
-    "incorrect": 3,
-    "accuracy": 80.0,
+    "correct": 14,
+    "incorrect": 1,
+    "accuracy": 93.33,
+    "category_accuracy": 100.0,
+    "priority_accuracy": 93.33,
     "details": [
         {
             "id": "T001",
@@ -11,6 +14,8 @@
             "predicted_category": "Billing",
             "expected_priority": "High",
             "predicted_priority": "High",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -19,6 +24,8 @@
             "predicted_category": "Billing",
             "expected_priority": "Low",
             "predicted_priority": "Low",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -27,6 +34,8 @@
             "predicted_category": "Billing",
             "expected_priority": "High",
             "predicted_priority": "High",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -34,8 +43,10 @@
             "expected_category": "Billing",
             "predicted_category": "Billing",
             "expected_priority": "Medium",
-            "predicted_priority": "Low",
-            "correct": false
+            "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": true,
+            "correct": true
         },
         {
             "id": "T005",
@@ -43,6 +54,8 @@
             "predicted_category": "Billing",
             "expected_priority": "Low",
             "predicted_priority": "Low",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -51,6 +64,8 @@
             "predicted_category": "Technical",
             "expected_priority": "High",
             "predicted_priority": "High",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -59,6 +74,8 @@
             "predicted_category": "Technical",
             "expected_priority": "Medium",
             "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -67,6 +84,8 @@
             "predicted_category": "Technical",
             "expected_priority": "High",
             "predicted_priority": "High",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -75,6 +94,8 @@
             "predicted_category": "Technical",
             "expected_priority": "Medium",
             "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -83,6 +104,8 @@
             "predicted_category": "Technical",
             "expected_priority": "Low",
             "predicted_priority": "Low",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -91,6 +114,8 @@
             "predicted_category": "Account",
             "expected_priority": "High",
             "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": false,
             "correct": false
         },
         {
@@ -98,8 +123,10 @@
             "expected_category": "Account",
             "predicted_category": "Account",
             "expected_priority": "Medium",
-            "predicted_priority": "Low",
-            "correct": false
+            "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": true,
+            "correct": true
         },
         {
             "id": "T013",
@@ -107,6 +134,8 @@
             "predicted_category": "Account",
             "expected_priority": "High",
             "predicted_priority": "High",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -115,6 +144,8 @@
             "predicted_category": "Account",
             "expected_priority": "Low",
             "predicted_priority": "Low",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         },
         {
@@ -123,6 +154,8 @@
             "predicted_category": "Account",
             "expected_priority": "Medium",
             "predicted_priority": "Medium",
+            "category_correct": true,
+            "priority_correct": true,
             "correct": true
         }
     ]

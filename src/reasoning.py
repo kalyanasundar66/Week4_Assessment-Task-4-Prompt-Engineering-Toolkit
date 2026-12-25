@@ -1,24 +1,28 @@
 
 import json
+import re
 from pathlib import Path
 
 from src.llm_client import generate_response
+
 
 DATA_FILE = Path("data/word_problems.json")
 RESULTS_FILE = Path("results/reasoning_results.json")
 
 
 def load_problems():
+    """Load the word problems from the JSON dataset."""
     with open(DATA_FILE, "r", encoding="utf-8") as file:
         return json.load(file)
 
 
 def extract_answer(response):
-    """Extract decimal or fraction from the FINAL ANSWER line."""
-    import re
+    """Extract a decimal or fraction from the FINAL ANSWER line."""
+
+    if not response:
+        return None
 
     lines = response.strip().splitlines()
-
     final_line = None
 
     for line in reversed(lines):
@@ -29,14 +33,13 @@ def extract_answer(response):
     if final_line is None:
         return None
 
-    # Find the answer after FINAL ANSWER:
     answer_text = re.split(
         r"final answer\s*:",
         final_line,
         flags=re.IGNORECASE
     )[-1].strip()
 
-    # Match fractions such as 3/8 or -3/8
+    # Extract fractions such as 3/8 or -3/8.
     fraction_match = re.search(
         r"(-?\d+)\s*/\s*(\d+)",
         answer_text
@@ -51,7 +54,7 @@ def extract_answer(response):
 
         return numerator / denominator
 
-    # Match decimal or integer answers
+    # Extract decimal or integer answers.
     number_match = re.search(
         r"-?\d+(?:\.\d+)?",
         answer_text
@@ -62,57 +65,53 @@ def extract_answer(response):
 
     return None
 
+
 def solve_problem(problem, step_by_step=False):
+    """
+    Compare two prompting approaches:
+    1. Plain prompt: answer only.
+    2. Step-by-step prompt: show calculation steps.
+    """
+
     if step_by_step:
-        instruction = """
-        Solve the problem carefully.
-        Show the calculation steps briefly.
-        Check the calculation before giving the answer.
-        Put only the final answer on a separate last line
-        beginning with FINAL ANSWER:
-        """
+        instruction = (
+            "Think step by step.\n"
+            "Show the calculation steps briefly.\n"
+            "Check your calculation.\n"
+        )
     else:
-        instruction = """
-        Solve the problem.
-        Check the calculation before giving the answer.
-        Put only the final answer on a separate last line
-        beginning with FINAL ANSWER:
-        """
+        instruction = (
+            "Reply with the answer only, no working.\n"
+        )
 
-    prompt = f"""
-You are a careful mathematical problem solver.
-
-Instructions:
-- Read the complete question.
-- Calculate the requested quantity, not an intermediate value.
-- For fractions, convert to a common denominator when needed.
-- If asked for the remaining fraction, subtract the completed
-  fraction from 1.
-- Give a decimal answer when the question asks for a fraction
-  and the expected format is decimal.
-
-{instruction}
-
-Problem: {problem}
-
-FINAL ANSWER:
-"""
+    prompt = (
+        f"{problem}\n"
+        f"{instruction}"
+        "End with a line: FINAL ANSWER: <number>"
+    )
 
     return generate_response(
         prompt=prompt,
         temperature=0.0
     )
 
+
 def evaluate_reasoning():
+    """Evaluate plain and step-by-step prompting on the same problems."""
+
     problems = load_problems()
     results = []
 
     for item in problems:
+        print(f"\nEvaluating {item['id']}...")
+
+        # Plain prompt.
         plain_response = solve_problem(
             item["problem"],
             step_by_step=False
         )
 
+        # Step-by-step prompt.
         step_response = solve_problem(
             item["problem"],
             step_by_step=True
@@ -135,6 +134,7 @@ def evaluate_reasoning():
 
         result = {
             "id": item["id"],
+            "problem": item["problem"],
             "expected_answer": expected,
             "plain_answer": plain_answer,
             "step_by_step_answer": step_answer,
@@ -147,11 +147,17 @@ def evaluate_reasoning():
         results.append(result)
 
         print(
-            f'{item["id"]}: '
-            f'Plain={plain_answer}, '
-            f'Step-by-step={step_answer}, '
-            f'Expected={expected}'
+            f"{item['id']}: "
+            f"Plain={plain_answer}, "
+            f"Step-by-step={step_answer}, "
+            f"Expected={expected}"
         )
+
+    total = len(results)
+
+    if total == 0:
+        print("No problems found in the dataset.")
+        return
 
     plain_correct_count = sum(
         item["plain_correct"] for item in results
@@ -162,36 +168,51 @@ def evaluate_reasoning():
     )
 
     report = {
-        "total": len(results),
+        "total": total,
         "plain_correct": plain_correct_count,
         "plain_accuracy": round(
-            plain_correct_count / len(results) * 100, 2
+            plain_correct_count / total * 100, 2
         ),
         "step_by_step_correct": step_correct_count,
         "step_by_step_accuracy": round(
-            step_correct_count / len(results) * 100, 2
+            step_correct_count / total * 100, 2
         ),
         "details": results
     }
 
-    RESULTS_FILE.parent.mkdir(exist_ok=True)
+    RESULTS_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     with open(RESULTS_FILE, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4)
 
-    print("\nREASONING COMPARISON")
+    print("\n========== REASONING COMPARISON ==========")
+
     print(
-        f'Plain: {plain_correct_count}/{len(results)} '
-        f'({report["plain_accuracy"]}%)'
+        f"Plain: {plain_correct_count}/{total} "
+        f"({report['plain_accuracy']}%)"
     )
+
     print(
-        f'Step-by-step: {step_correct_count}/{len(results)} '
-        f'({report["step_by_step_accuracy"]}%)'
+        f"Step-by-step: {step_correct_count}/{total} "
+        f"({report['step_by_step_accuracy']}%)"
     )
-    
+
+    print(f"\nResults saved to: {RESULTS_FILE}")
+
 
 def reevaluate_saved_results():
-    """Recalculate accuracy using saved responses without API calls."""
+    """
+    Recalculate accuracy using previously saved responses.
+    This function does not make API calls.
+    """
+
+    if not RESULTS_FILE.exists():
+        print("No saved reasoning results found.")
+        return
+
     with open(RESULTS_FILE, "r", encoding="utf-8") as file:
         report = json.load(file)
 
@@ -218,6 +239,10 @@ def reevaluate_saved_results():
 
     total = len(report["details"])
 
+    if total == 0:
+        print("No saved problem results to evaluate.")
+        return
+
     plain_correct = sum(
         item["plain_correct"] for item in report["details"]
     )
@@ -239,8 +264,13 @@ def reevaluate_saved_results():
     with open(RESULTS_FILE, "w", encoding="utf-8") as file:
         json.dump(report, file, indent=4)
 
-    print("\nUPDATED REASONING RESULTS")
-    print(f"Plain: {plain_correct}/{total} ({report['plain_accuracy']}%)")
+    print("\n========== UPDATED REASONING RESULTS ==========")
+
+    print(
+        f"Plain: {plain_correct}/{total} "
+        f"({report['plain_accuracy']}%)"
+    )
+
     print(
         f"Step-by-step: {step_correct}/{total} "
         f"({report['step_by_step_accuracy']}%)"

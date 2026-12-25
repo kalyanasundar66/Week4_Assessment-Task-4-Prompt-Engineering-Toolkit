@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 
+from src.config import GEMINI_MODEL
 from src.llm_client import generate_response
+
 
 RESULTS_FILE = Path("results/sampling_results.json")
 
@@ -13,36 +15,84 @@ that discovers a garden on Mars.
 Make the story imaginative and original.
 """
 
+RUNS_PER_SETTING = 5
+
+MODEL_PARAMETER_SUPPORT = {
+    "temperature": False,
+    "top_p": False
+}
+
 
 def load_results():
+    """Load previous results or create a new report."""
+
     if RESULTS_FILE.exists():
         with open(RESULTS_FILE, "r", encoding="utf-8") as file:
-            return json.load(file)
+            report = json.load(file)
+
+        # Start a fresh report if the model or experiment
+        # methodology has changed.
+        if (
+            report.get("model") != GEMINI_MODEL
+            or report.get("methodology")
+            != "unsupported_sampling_parameters"
+        ):
+            print("Creating a fresh report for the current methodology.")
+
+            report = None
+        else:
+            return report
 
     return {
+        "model": GEMINI_MODEL,
+        "methodology": "unsupported_sampling_parameters",
+        "parameter_support": MODEL_PARAMETER_SUPPORT,
+        "limitation": (
+            "The configured model does not support temperature "
+            "or top_p sampling controls. These experiments record "
+            "response variation only. Differences cannot be "
+            "attributed to the requested parameter values."
+        ),
         "prompt": CREATIVE_PROMPT,
         "temperature_experiment": {
-            "runs_per_temperature": 5,
+            "runs_per_temperature": RUNS_PER_SETTING,
             "results": []
         },
         "top_p_experiment": {
-            "runs_per_setting": 5,
+            "runs_per_setting": RUNS_PER_SETTING,
             "results": []
         }
     }
 
 
 def save_results(report):
-    RESULTS_FILE.parent.mkdir(exist_ok=True)
+    """Save the experiment report."""
+
+    RESULTS_FILE.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     with open(RESULTS_FILE, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4, ensure_ascii=False)
+        json.dump(
+            report,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
 
 
-def run_experiment(report, experiment, temperature, top_p):
+def run_experiment(
+    report,
+    experiment,
+    temperature,
+    top_p
+):
+    """Run repeated creative generations without unsupported settings."""
+
     results = report[experiment]["results"]
 
-    for run_number in range(1, 6):
+    for run_number in range(1, RUNS_PER_SETTING + 1):
 
         already_completed = any(
             item["temperature"] == temperature
@@ -56,31 +106,39 @@ def run_experiment(report, experiment, temperature, top_p):
             continue
 
         print(
-            f"\nTemperature={temperature}, "
-            f"top_p={top_p}, Run={run_number}"
+            f"\nTemperature label={temperature}, "
+            f"top_p label={top_p}, Run={run_number}"
         )
 
+        # Do not send unsupported temperature or top_p values.
         response = generate_response(
-            prompt=CREATIVE_PROMPT,
-            temperature=temperature,
-            top_p=top_p
+            prompt=CREATIVE_PROMPT
         )
 
         results.append({
             "temperature": temperature,
             "top_p": top_p,
             "run": run_number,
+            "parameters_applied": False,
             "response": response
         })
 
         save_results(report)
+
         print(response[:150])
 
 
 def run_sampling_experiments():
+    """Run the repeated creative response experiment."""
+
     report = load_results()
 
-    # Temperature comparison: five runs per temperature.
+    print(f"Model: {GEMINI_MODEL}")
+    print("Temperature support: Not supported")
+    print("Top-p support: Not supported")
+    print("These are response-variation observations only.")
+
+    # Temperature-labelled groups.
     for temperature in [0.0, 0.7, 1.2]:
         run_experiment(
             report,
@@ -89,7 +147,7 @@ def run_sampling_experiments():
             0.95
         )
 
-    # Top-p comparison: five runs per setting.
+    # Top-p-labelled groups.
     for top_p in [0.3, 0.95]:
         run_experiment(
             report,
@@ -101,15 +159,20 @@ def run_sampling_experiments():
     temperature_count = len(
         report["temperature_experiment"]["results"]
     )
+
     top_p_count = len(
         report["top_p_experiment"]["results"]
     )
 
     print("\nSAMPLING EXPERIMENT STATUS")
-    print(f"Temperature responses: {temperature_count}/15")
-    print(f"Top-p responses: {top_p_count}/10")
+    print(f"Temperature-labelled responses: {temperature_count}/15")
+    print(f"Top-p-labelled responses: {top_p_count}/10")
     print(f"Total responses: {temperature_count + top_p_count}/25")
+    print(f"Model: {report['model']}")
     print(f"Saved to: {RESULTS_FILE}")
+
+    print("\nIMPORTANT LIMITATION:")
+    print(report["limitation"])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+[
+    {
+        "version": "v1_improved",
+        "correct": 13,
+        "total": 15,
+        "accuracy": 86.67,
+        "category_accuracy": 93.33,
+        "priority_accuracy": 93.33
+    },
+    {
+        "version": "v2_improved",
+        "correct": 12,
+        "total": 15,
+        "accuracy": 80.0,
+        "category_accuracy": 100.0,
+        "priority_accuracy": 80.0
+    },
+    {
+        "version": "v3_improved",
+        "correct": 11,
+        "total": 15,
+        "accuracy": 73.33,
+        "category_accuracy": 93.33,
+        "priority_accuracy": 80.0
+    }
+]
