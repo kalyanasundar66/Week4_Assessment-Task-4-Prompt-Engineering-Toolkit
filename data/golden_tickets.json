@@ -1,0 +1,93 @@
+
+[
+  {
+    "id": "T001",
+    "ticket": "I was charged twice for my monthly subscription. Please refund the extra payment.",
+    "category": "Billing",
+    "priority": "High"
+  },
+  {
+    "id": "T002",
+    "ticket": "I need a copy of my invoice for last month.",
+    "category": "Billing",
+    "priority": "Low"
+  },
+  {
+    "id": "T003",
+    "ticket": "My credit card payment failed, but money was deducted from my bank.",
+    "category": "Billing",
+    "priority": "High"
+  },
+  {
+    "id": "T004",
+    "ticket": "Please explain the additional service charge on my bill.",
+    "category": "Billing",
+    "priority": "Medium"
+  },
+  {
+    "id": "T005",
+    "ticket": "How can I update my billing address?",
+    "category": "Billing",
+    "priority": "Low"
+  },
+  {
+    "id": "T006",
+    "ticket": "The application crashes every time I try to upload a document.",
+    "category": "Technical",
+    "priority": "High"
+  },
+  {
+    "id": "T007",
+    "ticket": "The dashboard takes a long time to load.",
+    "category": "Technical",
+    "priority": "Medium"
+  },
+  {
+    "id": "T008",
+    "ticket": "I cannot download the generated report. It shows a server error.",
+    "category": "Technical",
+    "priority": "High"
+  },
+  {
+    "id": "T009",
+    "ticket": "The search feature is not displaying the correct results.",
+    "category": "Technical",
+    "priority": "Medium"
+  },
+  {
+    "id": "T010",
+    "ticket": "How do I enable dark mode in the application?",
+    "category": "Technical",
+    "priority": "Low"
+  },
+  {
+    "id": "T011",
+    "ticket": "I forgot my password and cannot log in to my account.",
+    "category": "Account",
+    "priority": "High"
+  },
+  {
+    "id": "T012",
+    "ticket": "Please help me change my registered email address.",
+    "category": "Account",
+    "priority": "Medium"
+  },
+  {
+    "id": "T013",
+    "ticket": "My account has been locked after multiple login attempts.",
+    "category": "Account",
+    "priority": "High"
+  },
+  {
+    "id": "T014",
+    "ticket": "How can I update my profile picture?",
+    "category": "Account",
+    "priority": "Low"
+  },
+  {
+    "id": "T015",
+    "ticket": "I want to deactivate my account permanently.",
+    "category": "Account",
+    "priority": "Medium"
+  }
+]

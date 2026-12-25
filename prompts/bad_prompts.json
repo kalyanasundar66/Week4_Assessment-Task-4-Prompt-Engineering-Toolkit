@@ -1,0 +1,21 @@
+
+[
+    {
+        "id": "BP001",
+        "task": "Support ticket classification",
+        "bad_prompt": "Classify this ticket: My payment was deducted twice.",
+        "improved_prompt": "You are a customer support ticket classifier.\n\nTask: Classify the ticket into exactly one category: Billing, Technical, or Account.\n\nAssign exactly one priority: High, Medium, or Low.\n\nRules:\n- Billing: payments, invoices, refunds, and charges.\n- Technical: application errors, bugs, and performance issues.\n- Account: login, registration, and profile problems.\n- High: financial loss, security concerns, or inability to access essential services.\n- Medium: service disruption or requests requiring attention.\n- Low: general questions and minor updates.\n- Do not invent information.\n\nReturn only valid JSON using this format:\n{\"category\": \"Billing\", \"priority\": \"High\"}\n\nTicket: My payment was deducted twice."
+    },
+    {
+        "id": "BP002",
+        "task": "Resume information extraction",
+        "bad_prompt": "Read this resume and tell me about the candidate.",
+        "improved_prompt": "You are a resume information extraction assistant.\n\nTask: Extract information from the resume.\n\nRequired fields:\n- name: candidate's full name.\n- skills: list of skills explicitly mentioned.\n- years_experience: total years of professional experience as a number.\n\nConstraints:\n- Do not guess or invent information.\n- Do not add skills that are not explicitly mentioned.\n- Use an empty list if no skills are found.\n- Use null if years of experience is missing.\n\nReturn only valid JSON:\n{\"name\": \"John Smith\", \"skills\": [\"Python\", \"SQL\"], \"years_experience\": 3}\n\nResume: John Smith is a Python Developer with 3 years of experience. He has skills in Python and SQL."
+    },
+    {
+        "id": "BP003",
+        "task": "Mathematical problem solving",
+        "bad_prompt": "Calculate the answer: 800 with 15% discount.",
+        "improved_prompt": "You are a careful mathematical problem solver.\n\nTask: Calculate the final price after applying a discount.\n\nGiven:\n- Original price = Rs. 800\n- Discount = 15%\n\nInstructions:\n1. Calculate the discount amount.\n2. Subtract the discount from the original price.\n3. Check the calculation.\n\nOutput format:\n- Discount amount: Rs. [value]\n- Final price: Rs. [value]\n\nDo not confuse the discount amount with the final price."
+    }
+]

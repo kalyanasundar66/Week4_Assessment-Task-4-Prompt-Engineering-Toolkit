@@ -1,0 +1,28 @@
+
+[
+  {
+    "id": "W001",
+    "problem": "A shop sells 12 notebooks for Rs. 25 each. If the customer pays Rs. 500, how much change should the customer receive?",
+    "expected_answer": 200
+  },
+  {
+    "id": "W002",
+    "problem": "A company has 240 employees. 35% work in the finance department. How many employees work in finance?",
+    "expected_answer": 84
+  },
+  {
+    "id": "W003",
+    "problem": "A train travels 180 kilometres in 3 hours. At the same speed, how far will it travel in 5 hours?",
+    "expected_answer": 300
+  },
+  {
+    "id": "W004",
+    "problem": "A product costs Rs. 800. It is discounted by 15%. What is the final selling price?",
+    "expected_answer": 680
+  },
+  {
+    "id": "W005",
+    "problem": "A team completes 3/8 of a project on Monday and 1/4 on Tuesday. What fraction of the project remains incomplete?",
+    "expected_answer": 0.375
+  }
+]

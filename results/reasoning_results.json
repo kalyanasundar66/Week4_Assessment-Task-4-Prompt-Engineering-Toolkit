@@ -1,0 +1,59 @@
+{
+    "total": 5,
+    "plain_correct": 5,
+    "plain_accuracy": 100.0,
+    "step_by_step_correct": 5,
+    "step_by_step_accuracy": 100.0,
+    "details": [
+        {
+            "id": "W001",
+            "expected_answer": 200.0,
+            "plain_answer": 200.0,
+            "step_by_step_answer": 200.0,
+            "plain_correct": true,
+            "step_by_step_correct": true,
+            "plain_response": "To find the amount of change the customer should receive, we need to follow these steps:\n\n1. Calculate the total cost of the notebooks:\n   - Number of notebooks = 12\n   - Cost per notebook = Rs. 25\n   - Total cost = $12 \\times 25 = 300$ Rs.\n\n2. Calculate the change to be returned:\n   - Amount paid by the customer = Rs. 500\n   - Total cost = Rs. 300\n   - Change = $500 - 300 = 200$ Rs.\n\nCheck the calculation:\n$12 \\times 25 = 300$\n$500 - 300 = 200$\nThe calculation is correct.\n\nFINAL ANSWER: 200",
+            "step_by_step_response": "To find the change the customer should receive, follow these steps:\n\n1. Calculate the total cost of the notebooks:\n   Number of notebooks = 12\n   Price per notebook = Rs. 25\n   Total cost = $12 \\times 25 = \\text{Rs. } 300$\n\n2. Calculate the change to be returned from the amount paid:\n   Amount paid = Rs. 500\n   Change = $\\text{Amount paid} - \\text{Total cost}$\n   Change = $500 - 300 = \\text{Rs. } 200$\n\n3. Check the calculation:\n   $12 \\times 25 = 300$\n   $500 - 300 = 200$\n   The calculation is correct.\n\nFINAL ANSWER: 200"
+        },
+        {
+            "id": "W002",
+            "expected_answer": 84.0,
+            "plain_answer": 84.0,
+            "step_by_step_answer": 84.0,
+            "plain_correct": true,
+            "step_by_step_correct": true,
+            "plain_response": "To find the number of employees who work in the finance department, we need to calculate 35% of the total number of employees (240).\n\nCalculation:\n35% of 240 = 0.35 * 240\n0.35 * 240 = 84\n\nCheck the calculation:\n10% of 240 = 24\n30% of 240 = 24 * 3 = 72\n5% of 240 = 12\n72 + 12 = 84\n\nFINAL ANSWER: 84",
+            "step_by_step_response": "To find the number of employees working in the finance department, calculate 35% of the total number of employees (240).\n\nCalculation steps:\n1. Convert the percentage to a decimal: 35% = 0.35\n2. Multiply the decimal by the total number of employees: 0.35 \u00d7 240\n3. 0.35 \u00d7 240 = 84\n\nCheck:\n- 10% of 240 = 24\n- 30% of 240 = 24 \u00d7 3 = 72\n- 5% of 240 = 12\n- 72 + 12 = 84\n\nFINAL ANSWER: 84"
+        },
+        {
+            "id": "W003",
+            "expected_answer": 300.0,
+            "plain_answer": 300.0,
+            "step_by_step_answer": 300.0,
+            "plain_correct": true,
+            "step_by_step_correct": true,
+            "plain_response": "To find the distance the train will travel in 5 hours at the same speed, we first determine its speed per hour.\n\n1. **Calculate the speed of the train:**\n   $$\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{180 \\text{ km}}{3 \\text{ hours}} = 60 \\text{ km/h}$$\n\n2. **Calculate the distance traveled in 5 hours:**\n   $$\\text{Distance} = \\text{Speed} \\times \\text{Time} = 60 \\text{ km/h} \\times 5 \\text{ hours} = 300 \\text{ km}$$\n\nFINAL ANSWER: 300",
+            "step_by_step_response": "To find the distance the train will travel in 5 hours, we first calculate its speed.\n\n1. **Calculate the speed of the train:**\n   $$\\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} = \\frac{180 \\text{ km}}{3 \\text{ hours}} = 60 \\text{ km/h}$$\n\n2. **Calculate the distance traveled in 5 hours at this speed:**\n   $$\\text{Distance} = \\text{Speed} \\times \\text{Time} = 60 \\text{ km/h} \\times 5 \\text{ hours} = 300 \\text{ km}$$\n\n3. **Check the calculation:**\n   - In 3 hours: $3 \\times 60 = 180$ km (matches the problem).\n   - In 5 hours: $5 \\times 60 = 300$ km.\n\nFINAL ANSWER: 300"
+        },
+        {
+            "id": "W004",
+            "expected_answer": 680.0,
+            "plain_answer": 680.0,
+            "step_by_step_answer": 680.0,
+            "plain_correct": true,
+            "step_by_step_correct": true,
+            "plain_response": "To find the final selling price of the product, we first calculate the discount amount and then subtract it from the original price.\n\n1. Original price = Rs. 800\n2. Discount percentage = 15%\n3. Discount amount = $15\\% \\text{ of } 800 = \\frac{15}{100} \\times 800 = 0.15 \\times 800 = 120$ Rs.\n4. Final selling price = Original price - Discount amount = $800 - 120 = 680$ Rs.\n\nCheck the calculation:\n$15\\%$ of $800$:\n$10\\% \\text{ of } 800 = 80$\n$5\\% \\text{ of } 800 = 40$\n$80 + 40 = 120$\n$800 - 120 = 680$\nThe calculation is correct.\n\nFINAL ANSWER: 680",
+            "step_by_step_response": "To find the final selling price of the product, we follow these steps:\n\n1. Calculate the discount amount by finding 15% of the original cost (Rs. 800):\n   $$\\text{Discount} = 800 \\times \\frac{15}{100} = 800 \\times 0.15 = 120$$\n\n2. Subtract the discount amount from the original cost to find the final selling price:\n   $$\\text{Selling Price} = 800 - 120 = 680$$\n\n3. Check the calculation:\n   $15\\%$ of $800$ is $120$. \n   $800 - 120 = 680$. The calculation is correct.\n\nFINAL ANSWER: 680"
+        },
+        {
+            "id": "W005",
+            "expected_answer": 0.375,
+            "plain_answer": 0.375,
+            "step_by_step_answer": 0.375,
+            "plain_correct": true,
+            "step_by_step_correct": true,
+            "plain_response": "To find the fraction of the project that remains incomplete, we first need to determine the total fraction of the project completed on Monday and Tuesday.\n\n1. Fraction completed on Monday: $\\frac{3}{8}$\n2. Fraction completed on Tuesday: $\\frac{1}{4}$\n\nTo add these fractions, convert $\\frac{1}{4}$ to a common denominator of 8:\n$$\\frac{1}{4} = \\frac{1 \\times 2}{4 \\times 2} = \\frac{2}{8}$$\n\nNow, add the fractions for Monday and Tuesday:\n$$\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}$$\n\nNext, find the remaining fraction of the project by subtracting the completed fraction from 1 (the whole project):\n$$1 - \\frac{5}{8} = \\frac{8}{8} - \\frac{5}{8} = \\frac{3}{8}$$\n\nFINAL ANSWER: 3/8",
+            "step_by_step_response": "To find the fraction of the project that remains incomplete, we need to follow these steps:\n\n1. **Calculate the total fraction completed:**\n   - Monday: $\\frac{3}{8}$\n   - Tuesday: $\\frac{1}{4}$\n\n2. **Convert to a common denominator:**\n   - The common denominator for 8 and 4 is 8.\n   - Convert $\\frac{1}{4}$ to eighths: $\\frac{1 \\times 2}{4 \\times 2} = \\frac{2}{8}$\n\n3. **Add the fractions completed:**\n   - $\\frac{3}{8} + \\frac{2}{8} = \\frac{5}{8}$\n\n4. **Calculate the remaining fraction:**\n   - Subtract the completed fraction from 1 (the whole project):\n   - $1 - \\frac{5}{8} = \\frac{8}{8} - \\frac{5}{8} = \\frac{3}{8}$\n\n5. **Convert the fraction to a decimal as requested:**\n   - $\\frac{3}{8} = 0.375$\n\nCheck:\n- $0.375 + 0.375 + 0.25 = 1$ (Correct)\n\nFINAL ANSWER: 0.375"
+        }
+    ]
+}

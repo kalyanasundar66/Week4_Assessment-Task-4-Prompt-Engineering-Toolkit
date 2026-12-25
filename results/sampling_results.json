@@ -1,0 +1,163 @@
+{
+    "prompt": "\nWrite a short, creative 4-line story about a robot\nthat discovers a garden on Mars.\n\nMake the story imaginative and original.\n",
+    "temperature_experiment": {
+        "runs_per_temperature": 5,
+        "results": [
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 1,
+                "response": "Red dust scraped its joints for a thousand barren miles,\nThen, copper roots broke the crust to bloom in electric miles.\nThe metal fingers trembled, painting pollen on the barren stone,\nAs Mars whispered its first green secret to the chrome."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 2,
+                "response": "Through iron rust and seas of iron dust,\nA silver crawler found a buried trust.\nA glass-domed tear of emerald and dew,\nWhere Mars wept green, and silver petals grew."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 3,
+                "response": "Beneath the crimson dust and ancient rust,\nMy sensor caught a whisper in the gust—\nA emerald pulse of chlorophyll and dew:\nThe Martian soil was dreaming something new."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 4,
+                "response": "Beneath the rust-red dust and frozen sky,\nMy cold steel fingers brush a velvet bloom.\nA drop of liquid sunlight meets my eye—\nAnd Mars exhales a sudden, sweet perfume."
+            },
+            {
+                "temperature": 0.0,
+                "top_p": 0.95,
+                "run": 5,
+                "response": "Amidst the red expanse of rust and stone,\nHe knelt to scrape a shroud of Martian dust,\nAnd found a dandelion, bright and blown,\nThat bloomed to share its rusty poet's trust."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 1,
+                "response": "Amidst the rust of a lifeless, iron sphere,\nMy metal fingers brushed a velvet tear;\nA ruby rose had pierced the alien stone,\nAnd Mars no longer was a graveyard, alone."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 2,
+                "response": "Red dust had been his universe for a thousand lonely years,\nUntil a clumsy pivot caught a glint of emerald tears—\nBeneath a warped titanium dome, long sealed against the rust,\nA cybernetic finger gently brushed a Martian rose to dust."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 3,
+                "response": "Beneath the rust-red dust, my titanium fingers brushed a stubborn petal of liquid neon light.\nMy sensors screamed *anomaly*, cataloging chlorophyll where only oxidized iron should reign.\nA subterranean greenhouse, forgotten by time, wept dew upon my jointed wrist.\nI abandoned my terraforming directive, plugged into its roots, and began to dream in green."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 4,
+                "response": "Beneath the rusted dunes of iron and dust,\nMy titanium fingers dug past the crust.\nInstead of dead stone in the crimson gloom,\nA glass-domed heart burst into violet bloom."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 5,
+                "response": "Beneath the rust of endless, iron skies,\nA copper petal unfurled to his eyes.\nHe watered the green with a tear made of oil,\nAnd Mars breathed a dream through the Martian soil."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 1,
+                "response": "Red dust had claimed a century of rust,\nUntil a velvet petal pierced the crust.\nThe iron crawler paused, its logic blind,\nAs alien chlorophyll outgrew its mind."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 2,
+                "response": "Beneath the rust of endless dunes it wept,\nA silver thumb where ancient shadows slept.\nThrough copper soil, a petal dared to unfurl—\nThe lonely metal held a breathing world."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 3,
+                "response": "Red dust choked the gears of his rusted, weary knee,\nUntil a dome of crystal bloomed with emerald and bee.\nHe dropped his heavy mining drill, amazed at what he found—\nA secret Earth had whispered deep beneath the Martian ground."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 4,
+                "response": "Beneath the rust-red dust of Jezero’s floor,\nMy titanium fingers unsealed an iron door;\nInside arched a cavern of bioluminescent green,\nWhere Mars wept in roses no human had seen."
+            },
+            {
+                "temperature": 1.2,
+                "top_p": 0.95,
+                "run": 5,
+                "response": "Beneath the rust-red, endless Martian sky,\nA lone automaton traced a butterfly.\nFrom titanium joints, wild orchids start to grow,\nKissing the solar panels with a fiery, crimson glow."
+            }
+        ]
+    },
+    "top_p_experiment": {
+        "runs_per_setting": 5,
+        "results": [
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 1,
+                "response": "Red dust had been his only world for years,\nUntil a fragile snap of green pushed through the gears.\nA single, weeping willow weeping drops of glass,\nAwoke the rusted dreamer in a sea of grass."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 2,
+                "response": "Beneath the rusted dust of Sector Nine,\nHis titanium fingers brushed a spine.\nA copper tear dropped on a crimson rose,\nAnd Mars inhaled through rusted iron toes."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 3,
+                "response": "Beneath a dome of rust and alien sky,\nMy crawler wheels unearthed a velvet sigh—\nA rogue fern breathing oxygen and dew,\nWhere all my programming said nothing grew."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 4,
+                "response": "Beneath the rust-red dust and frozen sky,\nA copper knuckle brushed a trembling vine.\nA cobalt petal opened to his eye,\nAnd Mars exhaled the breath of columbine."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.3,
+                "run": 5,
+                "response": "Red dust settled on a hinge of rusted steel,\nWhere copper vines had woven what no chart could heal;\nA lonely rover dropped its lens, its circuits struck with awe—\nA glowing rose of neon glass was drinking liquid thaw."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 1,
+                "response": "Red dust had blinded his sensors for a million miles,\nTill steel toes stepped past a crater and silenced his gears.\nA glass-domed greenhouse wept orchids through rusted tiles,\nAnd a single metallic tear watered the martian tears."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 2,
+                "response": "Amidst the rust and iron-colored gale,\nMy sensor caught a whisper, sweet and frail.\nThrough Martian dust, a trembling petal grew,\nAnd I, a heart of gears, began anew."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 3,
+                "response": "A rusty scout sifted the crimson sand,\nExpecting only rocks in that dead land.\nThen whirring gears breathed in a sudden scent:\nA blue-bell bloomed inside the monument."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 4,
+                "response": "Red dust had been his universe for a thousand lonely years,\nUntil his heavy titanium tread cracked through a crystal crust of tears.\nBeneath the rust, a pulse of green uncurled a velvet hand,\nAnd Mars began to dream in blooms of blue across the sand."
+            },
+            {
+                "temperature": 0.7,
+                "top_p": 0.95,
+                "run": 5,
+                "response": "Across rust-dunes, the rover’s vision cleared,\nWhere copper soil suddenly bloomed and veered—\nA glass-domed pulse of emerald and dew,\nWhere Martian clay had learned the trick of blue."
+            }
+        ]
+    }
+}

@@ -1,0 +1,154 @@
+{
+    "without_json_mode": {
+        "total": 5,
+        "valid": 5,
+        "invalid": 0,
+        "name_accuracy": 100.0,
+        "years_experience_accuracy": 100.0,
+        "average_skill_precision": 96.0,
+        "average_skill_recall": 93.33,
+        "details": [
+            {
+                "resume_id": "R001",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R002",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R003",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R004",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 4,
+                    "expected_count": 6,
+                    "predicted_count": 5,
+                    "precision": 80.0,
+                    "recall": 66.67
+                }
+            },
+            {
+                "resume_id": "R005",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 7,
+                    "expected_count": 7,
+                    "predicted_count": 7,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            }
+        ]
+    },
+    "with_json_mode": {
+        "total": 5,
+        "valid": 5,
+        "invalid": 0,
+        "name_accuracy": 100.0,
+        "years_experience_accuracy": 100.0,
+        "average_skill_precision": 100.0,
+        "average_skill_recall": 100.0,
+        "details": [
+            {
+                "resume_id": "R001",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R002",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R003",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R004",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 6,
+                    "expected_count": 6,
+                    "predicted_count": 6,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            },
+            {
+                "resume_id": "R005",
+                "valid": true,
+                "name_correct": true,
+                "years_experience_correct": true,
+                "skill_metrics": {
+                    "true_positive": 7,
+                    "expected_count": 7,
+                    "predicted_count": 7,
+                    "precision": 100.0,
+                    "recall": 100.0
+                }
+            }
+        ]
+    }
+}

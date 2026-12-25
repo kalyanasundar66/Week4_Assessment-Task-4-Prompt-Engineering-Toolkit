@@ -1,0 +1,207 @@
+{
+    "total_resumes": 5,
+    "total_extraction_attempts": 10,
+    "without_json_mode": {
+        "valid": 5,
+        "invalid": 0,
+        "results": [
+            {
+                "resume_id": "R001",
+                "json_mode": false,
+                "valid": true,
+                "extracted_data": {
+                    "name": "John Smith",
+                    "skills": [
+                        "Python",
+                        "Django",
+                        "REST APIs",
+                        "SQL",
+                        "Git",
+                        "Docker"
+                    ],
+                    "years_experience": 3.0
+                },
+                "raw_response": "{\n    \"name\": \"John Smith\",\n    \"skills\": [\n        \"Python\",\n        \"Django\",\n        \"REST APIs\",\n        \"SQL\",\n        \"Git\",\n        \"Docker\"\n    ],\n    \"years_experience\": 3\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R002",
+                "json_mode": false,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Priya Sharma",
+                    "skills": [
+                        "Python",
+                        "SQL",
+                        "Power BI",
+                        "Tableau",
+                        "Excel",
+                        "statistical analysis"
+                    ],
+                    "years_experience": 5.0
+                },
+                "raw_response": "{\n    \"name\": \"Priya Sharma\",\n    \"skills\": [\n        \"Python\",\n        \"SQL\",\n        \"Power BI\",\n        \"Tableau\",\n        \"Excel\",\n        \"statistical analysis\"\n    ],\n    \"years_experience\": 5\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R003",
+                "json_mode": false,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Michael Brown",
+                    "skills": [
+                        "Python",
+                        "TensorFlow",
+                        "PyTorch",
+                        "Scikit-learn",
+                        "Pandas",
+                        "NumPy"
+                    ],
+                    "years_experience": 4.0
+                },
+                "raw_response": "{\n    \"name\": \"Michael Brown\",\n    \"skills\": [\n        \"Python\",\n        \"TensorFlow\",\n        \"PyTorch\",\n        \"Scikit-learn\",\n        \"Pandas\",\n        \"NumPy\"\n    ],\n    \"years_experience\": 4\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R004",
+                "json_mode": false,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Anita Patel",
+                    "skills": [
+                        "Excel",
+                        "SQL",
+                        "Power BI",
+                        "business requirements gathering",
+                        "data visualization and reporting"
+                    ],
+                    "years_experience": 2.0
+                },
+                "raw_response": "{\n    \"name\": \"Anita Patel\",\n    \"skills\": [\n        \"Excel\",\n        \"SQL\",\n        \"Power BI\",\n        \"business requirements gathering\",\n        \"data visualization and reporting\"\n    ],\n    \"years_experience\": 2\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R005",
+                "json_mode": false,
+                "valid": true,
+                "extracted_data": {
+                    "name": "David Wilson",
+                    "skills": [
+                        "Python",
+                        "LangChain",
+                        "RAG",
+                        "Large Language Models",
+                        "OpenAI API",
+                        "ChromaDB",
+                        "FastAPI"
+                    ],
+                    "years_experience": 6.0
+                },
+                "raw_response": "{\n    \"name\": \"David Wilson\",\n    \"skills\": [\n        \"Python\",\n        \"LangChain\",\n        \"RAG\",\n        \"Large Language Models\",\n        \"OpenAI API\",\n        \"ChromaDB\",\n        \"FastAPI\"\n    ],\n    \"years_experience\": 6\n}",
+                "error": null
+            }
+        ]
+    },
+    "with_json_mode": {
+        "valid": 5,
+        "invalid": 0,
+        "results": [
+            {
+                "resume_id": "R001",
+                "json_mode": true,
+                "valid": true,
+                "extracted_data": {
+                    "name": "John Smith",
+                    "skills": [
+                        "Python",
+                        "Django",
+                        "REST APIs",
+                        "SQL",
+                        "Git",
+                        "Docker"
+                    ],
+                    "years_experience": 3.0
+                },
+                "raw_response": "{\n    \"name\": \"John Smith\",\n    \"skills\": [\n        \"Python\",\n        \"Django\",\n        \"REST APIs\",\n        \"SQL\",\n        \"Git\",\n        \"Docker\"\n    ],\n    \"years_experience\": 3\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R002",
+                "json_mode": true,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Priya Sharma",
+                    "skills": [
+                        "Python",
+                        "SQL",
+                        "Power BI",
+                        "Tableau",
+                        "Excel",
+                        "statistical analysis"
+                    ],
+                    "years_experience": 5.0
+                },
+                "raw_response": "{\n    \"name\": \"Priya Sharma\",\n    \"skills\": [\n        \"Python\",\n        \"SQL\",\n        \"Power BI\",\n        \"Tableau\",\n        \"Excel\",\n        \"statistical analysis\"\n    ],\n    \"years_experience\": 5\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R003",
+                "json_mode": true,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Michael Brown",
+                    "skills": [
+                        "Python",
+                        "TensorFlow",
+                        "PyTorch",
+                        "Scikit-learn",
+                        "Pandas",
+                        "NumPy"
+                    ],
+                    "years_experience": 4.0
+                },
+                "raw_response": "{\n    \"name\": \"Michael Brown\",\n    \"skills\": [\n        \"Python\",\n        \"TensorFlow\",\n        \"PyTorch\",\n        \"Scikit-learn\",\n        \"Pandas\",\n        \"NumPy\"\n    ],\n    \"years_experience\": 4\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R004",
+                "json_mode": true,
+                "valid": true,
+                "extracted_data": {
+                    "name": "Anita Patel",
+                    "skills": [
+                        "Excel",
+                        "SQL",
+                        "Power BI",
+                        "business requirements gathering",
+                        "data visualization",
+                        "reporting"
+                    ],
+                    "years_experience": 2.0
+                },
+                "raw_response": "{\n    \"name\": \"Anita Patel\",\n    \"skills\": [\n        \"Excel\",\n        \"SQL\",\n        \"Power BI\",\n        \"business requirements gathering\",\n        \"data visualization\",\n        \"reporting\"\n    ],\n    \"years_experience\": 2\n}",
+                "error": null
+            },
+            {
+                "resume_id": "R005",
+                "json_mode": true,
+                "valid": true,
+                "extracted_data": {
+                    "name": "David Wilson",
+                    "skills": [
+                        "Python",
+                        "LangChain",
+                        "RAG",
+                        "Large Language Models",
+                        "OpenAI API",
+                        "ChromaDB",
+                        "FastAPI"
+                    ],
+                    "years_experience": 6.0
+                },
+                "raw_response": "{\n    \"name\": \"David Wilson\",\n    \"skills\": [\n        \"Python\",\n        \"LangChain\",\n        \"RAG\",\n        \"Large Language Models\",\n        \"OpenAI API\",\n        \"ChromaDB\",\n        \"FastAPI\"\n    ],\n    \"years_experience\": 6\n}",
+                "error": null
+            }
+        ]
+    }
+}

@@ -1,0 +1,48 @@
+
+[
+  {
+    "id": "R001",
+    "paragraph": "John Smith is a Python Developer with 3 years of experience in software development. He has skills in Python, Django, REST APIs, SQL, Git and Docker. He completed a Bachelor of Computer Science.",
+    "expected": {
+      "name": "John Smith",
+      "skills": ["Python", "Django", "REST APIs", "SQL", "Git", "Docker"],
+      "years_experience": 3
+    }
+  },
+  {
+    "id": "R002",
+    "paragraph": "Priya Sharma is a Data Analyst with 5 years of experience. Her technical skills include Python, SQL, Power BI, Tableau, Excel and statistical analysis. She holds a Master's degree in Statistics.",
+    "expected": {
+      "name": "Priya Sharma",
+      "skills": ["Python", "SQL", "Power BI", "Tableau", "Excel", "Statistical Analysis"],
+      "years_experience": 5
+    }
+  },
+  {
+    "id": "R003",
+    "paragraph": "Michael Brown is a Machine Learning Engineer with 4 years of experience building predictive models. His skills include Python, TensorFlow, PyTorch, Scikit-learn, Pandas and NumPy. He has a Bachelor's degree in Information Technology.",
+    "expected": {
+      "name": "Michael Brown",
+      "skills": ["Python", "TensorFlow", "PyTorch", "Scikit-learn", "Pandas", "NumPy"],
+      "years_experience": 4
+    }
+  },
+  {
+    "id": "R004",
+    "paragraph": "Anita Patel is a Business Analyst with 2 years of experience. She has worked with Excel, SQL, Power BI, business requirements gathering, data visualization and reporting. She completed an MBA in Business Analytics.",
+    "expected": {
+      "name": "Anita Patel",
+      "skills": ["Excel", "SQL", "Power BI", "Business Requirements Gathering", "Data Visualization", "Reporting"],
+      "years_experience": 2
+    }
+  },
+  {
+    "id": "R005",
+    "paragraph": "David Wilson is a Generative AI Developer with 6 years of experience in software and AI development. His skills include Python, LangChain, RAG, Large Language Models, OpenAI API, ChromaDB and FastAPI. He holds a Master's degree in Computer Science.",
+    "expected": {
+      "name": "David Wilson",
+      "skills": ["Python", "LangChain", "RAG", "Large Language Models", "OpenAI API", "ChromaDB", "FastAPI"],
+      "years_experience": 6
+    }
+  }
+]
